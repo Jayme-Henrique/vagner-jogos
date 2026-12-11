@@ -1,0 +1,6 @@
+{
+  "name": "Robô Lógico",
+  "description": "Jogo educativo de Pensamento Computacional e Algoritmos onde você programa um robô com sequências, laços de repetição e saltos lógicos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
