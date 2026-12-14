@@ -2,6 +2,7 @@ import {
   ChallengeAssertionResult,
   CodeChallengeConfig,
   CodeChallengeEvaluationContext,
+  FunctionCallSnapshot,
   ScenarioRunSnapshot,
   VariableSnapshot,
 } from '../types/curriculum';
@@ -10,6 +11,7 @@ const FORBIDDEN_PATTERN =
   /\b(window|document|globalThis|fetch|XMLHttpRequest|localStorage|sessionStorage|eval|Function|import|export|process|require|alert|confirm|prompt)\b/;
 
 function formatRuntimeValue(val: unknown): string {
+  if (typeof val === 'function') return '[função]';
   if (typeof val === 'string') return `"${val}"`;
   if (typeof val === 'boolean') return val ? 'true' : 'false';
   if (typeof val === 'number') return Number.isNaN(val) ? 'NaN' : String(val);
@@ -23,7 +25,7 @@ function formatRuntimeValue(val: unknown): string {
 }
 
 /**
- * Extracts top-level variable names and their declaration keyword (`let`, `const`, `var`)
+ * Extracts top-level variable names (`let`, `const`, `var`) and `function` declarations
  * from student code so we can snapshot them accurately after execution.
  */
 function extractDeclaredBindings(
@@ -54,6 +56,14 @@ function extractDeclaredBindings(
       if (!insideForHeader) {
         bindings.set(name, declaration);
       }
+    }
+  }
+
+  const fnRegex = /(?:^|[;\n])\s*function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(/gm;
+  while ((match = fnRegex.exec(cleaned)) !== null) {
+    const fnName = match[1];
+    if (!fnName.startsWith('__') && !bindings.has(fnName)) {
+      bindings.set(fnName, 'const');
     }
   }
 
@@ -110,7 +120,7 @@ function executeRawSnippet(sourceCode: string): {
         name
       )}] = { name: ${JSON.stringify(name)}, declaration: ${JSON.stringify(
         declaration
-      )}, type: Array.isArray(${name}) ? "array" : typeof ${name}, value: ${name} }; }`
+      )}, type: Array.isArray(${name}) ? "array" : typeof ${name}, value: typeof ${name} === "function" ? "[função]" : ${name} }; }`
   );
 
   const wrappedSource = `
@@ -154,7 +164,10 @@ function executeRawSnippet(sourceCode: string): {
         declaration: entry.declaration,
         type: entry.type,
         value: entry.value,
-        formattedValue: formatRuntimeValue(entry.value),
+        formattedValue:
+          entry.type === 'function'
+            ? '[função]'
+            : formatRuntimeValue(entry.value),
       };
       variableMap[key] = snapshot;
       variableList.push(snapshot);
@@ -177,6 +190,68 @@ function executeRawSnippet(sourceCode: string): {
         err instanceof Error
           ? err.message
           : 'Erro de sintaxe ao interpretar o código.',
+    };
+  }
+}
+
+function invokeFunctionInSnippet(
+  sourceCode: string,
+  fnName: string,
+  args: unknown[]
+): FunctionCallSnapshot {
+  if (!/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(fnName)) {
+    return {
+      ok: false,
+      returnValue: undefined,
+      formattedReturn: 'undefined',
+      logs: [],
+      error: 'Nome de função inválido.',
+    };
+  }
+
+  const guardedCode = instrumentLoopGuards(sourceCode);
+  const serializedArgs = args.map((a) => JSON.stringify(a)).join(', ');
+
+  const wrappedSource = `
+    "use strict";
+    let __loopCount = 0;
+    const __logs = [];
+    const console = {
+      log: (...items) => {
+        __logs.push(items.map((a) => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" "));
+      }
+    };
+    ${guardedCode}
+    if (typeof ${fnName} !== "function") {
+      throw new Error("Função '${fnName}' não foi declarada no código.");
+    }
+    const __ret = ${fnName}(${serializedArgs});
+    return { ret: __ret, logs: __logs };
+  `;
+
+  try {
+    const runner = new Function(wrappedSource) as () => {
+      ret: unknown;
+      logs: string[];
+    };
+    const out = runner();
+    return {
+      ok: true,
+      returnValue: out.ret,
+      formattedReturn: formatRuntimeValue(out.ret),
+      logs: out.logs,
+      error: null,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      returnValue: undefined,
+      formattedReturn: 'undefined',
+      logs: [],
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Erro ao executar a função informada.',
     };
   }
 }
@@ -216,7 +291,7 @@ export function evaluateCodeChallenge(
       ok: false,
       passedAll: false,
       error:
-        'Instrução não permitida no laboratório. Use apenas variáveis, operadores, condicionais if/else, console.log e laços for/while.',
+        'Instrução não permitida no laboratório. Use apenas variáveis, funções, condicionais if/else, console.log e laços for/while.',
       variables: [],
       logs: [],
       iterationsExecuted: 0,
@@ -255,12 +330,20 @@ export function evaluateCodeChallenge(
     };
   };
 
+  const callFunction = (
+    fnName: string,
+    ...args: unknown[]
+  ): FunctionCallSnapshot => {
+    return invokeFunctionInSnippet(code, fnName, args);
+  };
+
   const ctx: CodeChallengeEvaluationContext = {
     code,
     variables: baseExecution.variables,
     logs: baseExecution.logs,
     iterationsExecuted: baseExecution.iterationsExecuted,
     runWithInputs,
+    callFunction,
   };
 
   const checkResults: ChallengeAssertionResult[] = challenge.checks.map(

@@ -29,12 +29,21 @@ export interface ScenarioRunSnapshot {
   error: string | null;
 }
 
+export interface FunctionCallSnapshot {
+  ok: boolean;
+  returnValue: unknown;
+  formattedReturn: string;
+  logs: string[];
+  error: string | null;
+}
+
 export interface CodeChallengeEvaluationContext {
   code: string;
   variables: Record<string, VariableSnapshot>;
   logs: string[];
   iterationsExecuted: number;
   runWithInputs: (overrides: Record<string, unknown>) => ScenarioRunSnapshot;
+  callFunction: (fnName: string, ...args: unknown[]) => FunctionCallSnapshot;
 }
 
 export interface CodeChallengeCheck {

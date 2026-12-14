@@ -924,6 +924,312 @@ if (bateria < 20 || modoSeguro === true) {
   },
 ];
 
+export const FUNCTION_CHALLENGES: CodeChallengeConfig[] = [
+  {
+    id: 'fn-1-dobrar-energia',
+    phaseId: 'phase-4',
+    order: 1,
+    title: 'Sub-rotina de Amplificação',
+    concept: 'Função, Parâmetro e return',
+    prompt:
+      'Modularize o cálculo de energia criando a função `function dobrarEnergia(atual) { ... }` que recebe o parâmetro `atual` e devolve (`return`) o dobro desse valor (`atual * 2`).',
+    objectiveSummary:
+      'Declare `dobrarEnergia(atual)` retornando `atual * 2` para qualquer entrada.',
+    starterCode: `function dobrarEnergia(atual) {
+  // Retorne o dobro do parâmetro atual:
+  return 0;
+}`,
+    solutionExample: `function dobrarEnergia(atual) {
+  return atual * 2;
+}`,
+    quickHelpers: [
+      { label: 'return atual * 2;', snippet: 'return atual * 2;' },
+      {
+        label: 'function dobrarEnergia(atual)',
+        snippet: 'function dobrarEnergia(atual) {\n  return atual * 2;\n}',
+      },
+    ],
+    hints: [
+      'Em vez de calcular para um único número fixo, um parâmetro (`atual`) funciona como uma entrada genérica reutilizável.',
+      'Use a palavra-chave `return` para devolver o resultado para quem chamou a função: `return atual * 2;`.',
+      'Não escreva um número fixo como `return 30;` — o sistema testará sua função com 15, 50 e 0.',
+    ],
+    checks: [
+      {
+        id: 'fn-declared',
+        label: 'Função `dobrarEnergia` declarada corretamente',
+        verify: ({ variables }) => {
+          const v = variables.dobrarEnergia;
+          const passed = Boolean(v) && v.type === 'function';
+          return {
+            passed,
+            detail: passed
+              ? 'Função reconhecida em memória.'
+              : 'Declare `function dobrarEnergia(atual) { ... }`.',
+          };
+        },
+      },
+      {
+        id: 'dobrar-15',
+        label: '`dobrarEnergia(15)` retorna `30`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('dobrarEnergia', 15);
+          const passed = res.ok && res.returnValue === 30;
+          return {
+            passed,
+            detail: res.error || `Retorno obtido: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'dobrar-50-e-0',
+        label: '`dobrarEnergia(50)` retorna `100` e `dobrarEnergia(0)` retorna `0`',
+        verify: ({ callFunction }) => {
+          const r50 = callFunction('dobrarEnergia', 50);
+          const r0 = callFunction('dobrarEnergia', 0);
+          const passed =
+            r50.ok &&
+            r50.returnValue === 100 &&
+            r0.ok &&
+            r0.returnValue === 0;
+          return {
+            passed,
+            detail: `Para 50: ${r50.formattedReturn} · Para 0: ${r0.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'fn-2-custo-rota',
+    phaseId: 'phase-4',
+    order: 2,
+    title: 'Cálculo de Custo com 2 Parâmetros',
+    concept: 'Generalização Multi-Parâmetros',
+    prompt:
+      'Crie a função `function calcularCusto(passos, saltos) { ... }`. Cada passo consome `2` de bateria e cada salto consome `5`. Retorne o consumo total (`passos * 2 + saltos * 5`).',
+    objectiveSummary:
+      'Receba `(passos, saltos)` e retorne `passos * 2 + saltos * 5`.',
+    starterCode: `function calcularCusto(passos, saltos) {
+  // Calcule passos * 2 + saltos * 5 e retorne o total:
+  
+}`,
+    solutionExample: `function calcularCusto(passos, saltos) {
+  return passos * 2 + saltos * 5;
+}`,
+    quickHelpers: [
+      {
+        label: 'return passos * 2 + saltos * 5;',
+        snippet: 'return passos * 2 + saltos * 5;',
+      },
+      {
+        label: 'let total = ...',
+        snippet: 'let total = passos * 2 + saltos * 5;\nreturn total;',
+      },
+    ],
+    hints: [
+      'Uma função pode receber vários parâmetros separados por vírgula: `(passos, saltos)`.',
+      'Multiplique `passos` por `2`, multiplique `saltos` por `5`, some os dois e devolva com `return`.',
+      'Exemplo de teste: para `3` passos e `2` saltos, `3 * 2 + 2 * 5` resulta em `16`.',
+    ],
+    checks: [
+      {
+        id: 'custo-3-2',
+        label: '`calcularCusto(3, 2)` retorna `16`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('calcularCusto', 3, 2);
+          const passed = res.ok && res.returnValue === 16;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'custo-5-0',
+        label: '`calcularCusto(5, 0)` retorna `10`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('calcularCusto', 5, 0);
+          const passed = res.ok && res.returnValue === 10;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'custo-0-4',
+        label: '`calcularCusto(0, 4)` retorna `20`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('calcularCusto', 0, 4);
+          const passed = res.ok && res.returnValue === 20;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'fn-3-predicado-logico',
+    phaseId: 'phase-4',
+    order: 3,
+    title: 'Função Predicado (Retorno Booleano)',
+    concept: 'Encapsulamento de Regra Lógica',
+    prompt:
+      'Encapsule a decisão de segurança em uma função booleana: `function podeAvancar(bateria, caminhoLivre) { ... }` deve retornar `true` apenas quando `bateria >= 25` E `caminhoLivre === true`, e `false` nos demais casos.',
+    objectiveSummary:
+      'Retorne `true` se `bateria >= 25 && caminhoLivre === true`, senão `false`.',
+    starterCode: `function podeAvancar(bateria, caminhoLivre) {
+  // Retorne true ou false conforme as duas condições:
+  return false;
+}`,
+    solutionExample: `function podeAvancar(bateria, caminhoLivre) {
+  return bateria >= 25 && caminhoLivre === true;
+}`,
+    quickHelpers: [
+      {
+        label: 'return bateria >= 25 && caminhoLivre === true;',
+        snippet: 'return bateria >= 25 && caminhoLivre === true;',
+      },
+      {
+        label: 'if (...) return true;',
+        snippet:
+          'if (bateria >= 25 && caminhoLivre === true) {\n  return true;\n}\nreturn false;',
+      },
+    ],
+    hints: [
+      'Funções predicado respondem "sim" (`true`) ou "não" (`false`) para uma pergunta lógica reutilizável.',
+      'Você pode usar um `if (bateria >= 25 && caminhoLivre === true) { return true; } else { return false; }` ou retornar direto a expressão booleana.',
+      'Teste mental: `(50, true)` deve dar `true`, mas `(10, true)` e `(50, false)` devem dar `false`.',
+    ],
+    checks: [
+      {
+        id: 'pode-50-true',
+        label: '`podeAvancar(50, true)` retorna `true`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('podeAvancar', 50, true);
+          const passed = res.ok && res.returnValue === true;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'pode-10-true',
+        label: '`podeAvancar(10, true)` retorna `false` (bateria insuficiente)',
+        verify: ({ callFunction }) => {
+          const res = callFunction('podeAvancar', 10, true);
+          const passed = res.ok && res.returnValue === false;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'pode-50-false',
+        label: '`podeAvancar(50, false)` retorna `false` (caminho bloqueado)',
+        verify: ({ callFunction }) => {
+          const res = callFunction('podeAvancar', 50, false);
+          const passed = res.ok && res.returnValue === false;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'fn-4-composicao-modular',
+    phaseId: 'phase-4',
+    order: 4,
+    title: 'Composição de Funções (Reuso)',
+    concept: 'Modularização Composta',
+    prompt:
+      'A função `pontosPorChip(qtd)` já calcula `qtd * 100`. Crie uma segunda função `function pontuacaoTotal(chips, bonus) { ... }` que **chame** `pontosPorChip(chips)` dentro dela e some `bonus` ao resultado retornado.',
+    objectiveSummary:
+      'Implemente `pontuacaoTotal(chips, bonus)` reutilizando `pontosPorChip(chips) + bonus`.',
+    starterCode: `function pontosPorChip(qtd) {
+  return qtd * 100;
+}
+
+function pontuacaoTotal(chips, bonus) {
+  // Chame pontosPorChip(chips) e some bonus:
+  return 0;
+}`,
+    solutionExample: `function pontosPorChip(qtd) {
+  return qtd * 100;
+}
+
+function pontuacaoTotal(chips, bonus) {
+  return pontosPorChip(chips) + bonus;
+}`,
+    quickHelpers: [
+      {
+        label: 'pontosPorChip(chips) + bonus',
+        snippet: 'return pontosPorChip(chips) + bonus;',
+      },
+      {
+        label: 'let base = pontosPorChip(chips);',
+        snippet: 'let base = pontosPorChip(chips);\nreturn base + bonus;',
+      },
+    ],
+    hints: [
+      'A grande vantagem de modularizar em funções é poder chamar uma função já pronta dentro de outra!',
+      'Dentro de `pontuacaoTotal(chips, bonus)`, escreva `let base = pontosPorChip(chips);` e depois `return base + bonus;`.',
+      'Não multiplique por `100` manualmente dentro de `pontuacaoTotal` — reutilize `pontosPorChip(chips)`.',
+    ],
+    checks: [
+      {
+        id: 'reuses-pontos-por-chip',
+        label: '`pontuacaoTotal` chama a função `pontosPorChip(...)`',
+        verify: ({ code }) => {
+          const bodyMatch = code.match(
+            /function\s+pontuacaoTotal[\s\S]*$/
+          );
+          const passed = Boolean(
+            bodyMatch && /pontosPorChip\s*\(/.test(bodyMatch[0])
+          );
+          return {
+            passed,
+            detail: passed
+              ? 'Chamada modular detectada.'
+              : 'Reutilize `pontosPorChip(chips)` dentro de `pontuacaoTotal`.',
+          };
+        },
+      },
+      {
+        id: 'total-3-50',
+        label: '`pontuacaoTotal(3, 50)` retorna `350`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('pontuacaoTotal', 3, 50);
+          const passed = res.ok && res.returnValue === 350;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'total-0-20',
+        label: '`pontuacaoTotal(0, 20)` retorna `20`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('pontuacaoTotal', 0, 20);
+          const passed = res.ok && res.returnValue === 20;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+];
+
 export const CURRICULUM_PHASES: CurriculumPhase[] = [
   {
     id: 'phase-1',
@@ -970,6 +1276,21 @@ export const CURRICULUM_PHASES: CurriculumPhase[] = [
       'Decomponha problemas complexos em regras de decisão, combinando operadores booleanos para o robô reagir a diferentes cenários de sensores.',
     availability: 'AVAILABLE',
     codeChallenges: CONDITIONAL_CHALLENGES,
+    includesRobotArena: false,
+  },
+  {
+    id: 'phase-4',
+    phaseNumber: 4,
+    dayLabel: 'Fase 4',
+    kind: 'FUNCTIONS',
+    pillar: 'Modularização e Generalização',
+    title: 'Funções, Parâmetros e Retorno',
+    shortTitle: 'Modularização e Funções',
+    concept: 'function, parâmetros, return e reuso',
+    description:
+      'Generalize soluções encapsulando regras em sub-rotinas reutilizáveis com parâmetros, retornos booleanos e composição entre funções.',
+    availability: 'AVAILABLE',
+    codeChallenges: FUNCTION_CHALLENGES,
     includesRobotArena: false,
   },
 ];

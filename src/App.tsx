@@ -103,6 +103,7 @@ function createDefaultJourney(): JourneyProgressState {
         hintsUsed: 0,
       },
       'phase-3': { attempts: 0, evolutions: 0, hintsUsed: 0 },
+      'phase-4': { attempts: 0, evolutions: 0, hintsUsed: 0 },
     },
     difficultyMode: legacyMode,
   };
@@ -124,6 +125,7 @@ function loadJourneyProgress(): JourneyProgressState {
         'phase-1': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         'phase-2': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         'phase-3': { attempts: 0, evolutions: 0, hintsUsed: 0 },
+        'phase-4': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         ...(parsed.phaseMetrics || {}),
       },
       difficultyMode:
@@ -933,7 +935,7 @@ export default function App() {
           {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Navegação principal"
-            className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-4 text-xs lg:text-sm font-medium text-slate-600"
           >
             <button
               type="button"
@@ -953,7 +955,7 @@ export default function App() {
                   : ''
               }`}
             >
-              Fase 1: Variáveis
+              1 · Variáveis
             </button>
             <button
               type="button"
@@ -964,7 +966,7 @@ export default function App() {
                   : ''
               }`}
             >
-              Fase 2: Laços
+              2 · Laços
             </button>
             <button
               type="button"
@@ -975,7 +977,18 @@ export default function App() {
                   : ''
               }`}
             >
-              Fase 3: Decisões
+              3 · Decisões
+            </button>
+            <button
+              type="button"
+              onClick={() => openCodePhase('phase-4')}
+              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-4'
+                  ? 'text-slate-900 font-semibold'
+                  : ''
+              }`}
+            >
+              4 · Funções
             </button>
             <button
               type="button"
@@ -991,7 +1004,7 @@ export default function App() {
               onClick={() => setShowRulesModal(true)}
               className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Como Jogar
+              Regras
             </button>
             <button
               type="button"

@@ -82,17 +82,18 @@ export const ProgressionMap: React.FC<ProgressionMapProps> = ({
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
           <p className="text-xs font-medium text-slate-500">
-            Pensamento Computacional em 3 Fases · Turma IIW2026A
+            Pensamento Computacional em 4 Fases · Turma IIW2026A
           </p>
           <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 leading-[1.12]">
-            Domine o pensamento lógico em três fases práticas.
+            Domine o pensamento lógico em quatro fases práticas.
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
             Cada fase desenvolve um pilar do pensamento computacional:{' '}
             <strong className="text-slate-800">Abstração e Variáveis</strong>,{' '}
             <strong className="text-slate-800">Padrões e Repetições</strong>{' '}
-            (com a Arena do Robô) e{' '}
-            <strong className="text-slate-800">Decomposição e Decisão Lógica</strong>.
+            (com a Arena do Robô),{' '}
+            <strong className="text-slate-800">Decomposição e Decisões</strong> e{' '}
+            <strong className="text-slate-800">Modularização com Funções</strong>.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -206,7 +207,7 @@ export const ProgressionMap: React.FC<ProgressionMapProps> = ({
               id="progression-map-heading"
               className="text-xl sm:text-2xl font-display font-bold text-slate-900"
             >
-              Mapa das 3 Fases de Pensamento Computacional
+              Mapa das 4 Fases de Pensamento Computacional
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
               Cada etapa trabalha um fundamento lógico-computacional diferente.
