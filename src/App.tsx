@@ -104,6 +104,7 @@ function createDefaultJourney(): JourneyProgressState {
       },
       'phase-3': { attempts: 0, evolutions: 0, hintsUsed: 0 },
       'phase-4': { attempts: 0, evolutions: 0, hintsUsed: 0 },
+      'phase-5': { attempts: 0, evolutions: 0, hintsUsed: 0 },
     },
     difficultyMode: legacyMode,
   };
@@ -126,6 +127,7 @@ function loadJourneyProgress(): JourneyProgressState {
         'phase-2': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         'phase-3': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         'phase-4': { attempts: 0, evolutions: 0, hintsUsed: 0 },
+        'phase-5': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         ...(parsed.phaseMetrics || {}),
       },
       difficultyMode:
@@ -989,6 +991,17 @@ export default function App() {
               }`}
             >
               4 · Funções
+            </button>
+            <button
+              type="button"
+              onClick={() => openCodePhase('phase-5')}
+              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-5'
+                  ? 'text-slate-900 font-semibold'
+                  : ''
+              }`}
+            >
+              5 · Vetores
             </button>
             <button
               type="button"

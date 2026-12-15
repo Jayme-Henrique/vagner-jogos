@@ -1230,6 +1230,342 @@ function pontuacaoTotal(chips, bonus) {
   },
 ];
 
+export const ARRAY_CHALLENGES: CodeChallengeConfig[] = [
+  {
+    id: 'arr-1-indices-tamanho',
+    phaseId: 'phase-5',
+    order: 1,
+    title: 'Vetor, Índices e Tamanho',
+    concept: 'Listas Indexadas (Array)',
+    prompt:
+      'Organize os setores em um vetor `const setores = ["Lab", "Cryo", "Reator"];`. Em seguida, guarde o primeiro item (`setores[0]`) em `const primeiroSetor`, o último (`setores[2]`) em `const ultimoSetor` e o tamanho da lista (`setores.length`) em `const totalSetores`.',
+    objectiveSummary:
+      'Use `setores[0]`, `setores[2]` e `setores.length` para ler dados da lista.',
+    starterCode: `const setores = ["Lab", "Cryo", "Reator"];
+const primeiroSetor = "";
+const ultimoSetor = "";
+const totalSetores = 0;`,
+    solutionExample: `const setores = ["Lab", "Cryo", "Reator"];
+const primeiroSetor = setores[0];
+const ultimoSetor = setores[2];
+const totalSetores = setores.length;`,
+    quickHelpers: [
+      { label: 'setores[0]', snippet: 'setores[0]' },
+      { label: 'setores[2]', snippet: 'setores[2]' },
+      { label: 'setores.length', snippet: 'setores.length' },
+    ],
+    hints: [
+      'Em listas (`arrays`), a contagem das posições sempre começa no índice `0`: o primeiro item é `setores[0]` ("Lab").',
+      'Com 3 itens, os índices válidos são `0`, `1` e `2`. Portanto, o último item é `setores[2]` ("Reator").',
+      'A propriedade `.length` retorna automaticamente quantos elementos existem no vetor (`setores.length` = `3`).',
+    ],
+    checks: [
+      {
+        id: 'setores-array',
+        label: '`setores` declarado como lista (`array`) de 3 setores',
+        verify: ({ variables }) => {
+          const v = variables.setores;
+          const passed =
+            Boolean(v) &&
+            v.type === 'array' &&
+            Array.isArray(v.value) &&
+            v.value.length === 3 &&
+            v.value[0] === 'Lab' &&
+            v.value[1] === 'Cryo' &&
+            v.value[2] === 'Reator';
+          return {
+            passed,
+            detail: v ? `Atual: ${v.formattedValue}` : 'Vetor `setores` não encontrado.',
+          };
+        },
+      },
+      {
+        id: 'primeiro-e-ultimo',
+        label: '`primeiroSetor` ("Lab") e `ultimoSetor` ("Reator") lidos por índice',
+        verify: ({ variables, code }) => {
+          const p = variables.primeiroSetor;
+          const u = variables.ultimoSetor;
+          const usesIndex =
+            /setores\s*\[\s*0\s*\]/.test(code) &&
+            (/setores\s*\[\s*2\s*\]/.test(code) ||
+              /setores\s*\[\s*setores\.length\s*-\s*1\s*\]/.test(code));
+          const passed =
+            usesIndex &&
+            Boolean(p) &&
+            p.value === 'Lab' &&
+            Boolean(u) &&
+            u.value === 'Reator';
+          return {
+            passed,
+            detail: !usesIndex
+              ? 'Acesse via índice (`setores[0]` e `setores[2]`).'
+              : `primeiro=${p?.formattedValue} · ultimo=${u?.formattedValue}`,
+          };
+        },
+      },
+      {
+        id: 'total-setores',
+        label: '`totalSetores` obtido via `setores.length` (`3`)',
+        verify: ({ variables, code }) => {
+          const t = variables.totalSetores;
+          const usesLength = /setores\.length/.test(code);
+          const passed = usesLength && Boolean(t) && t.value === 3;
+          return {
+            passed,
+            detail: !usesLength
+              ? 'Use `setores.length` em vez de número fixo.'
+              : `Atual: ${t?.formattedValue}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'arr-2-soma-energia',
+    phaseId: 'phase-5',
+    order: 2,
+    title: 'Soma Acumulada em Vetor',
+    concept: 'Iteração sobre Coleção (for + length)',
+    prompt:
+      'Dado `const chips = [15, 25, 40, 20];`, percorra toda a lista com um laço `for` (usando `i < chips.length`) e some cada item em `let energiaTotal = 0;`. O código será testado com listas de tamanhos diferentes.',
+    objectiveSummary:
+      'Percorra `chips` com `for (let i = 0; i < chips.length; i++)` acumulando em `energiaTotal`.',
+    starterCode: `const chips = [15, 25, 40, 20];
+let energiaTotal = 0;
+
+for (let i = 0; i < chips.length; i++) {
+  // Some chips[i] em energiaTotal:
+  
+}`,
+    solutionExample: `const chips = [15, 25, 40, 20];
+let energiaTotal = 0;
+
+for (let i = 0; i < chips.length; i++) {
+  energiaTotal += chips[i];
+}`,
+    quickHelpers: [
+      { label: 'energiaTotal += chips[i];', snippet: 'energiaTotal += chips[i];' },
+      {
+        label: 'energiaTotal = energiaTotal + chips[i];',
+        snippet: 'energiaTotal = energiaTotal + chips[i];',
+      },
+    ],
+    hints: [
+      'A variável `i` varia de `0` até `chips.length - 1`, funcionando como o índice de cada elemento da lista.',
+      'A expressão `chips[i]` acessa o chip da posição atual durante cada volta do laço.',
+      'Escreva `energiaTotal += chips[i];` (ou `energiaTotal = energiaTotal + chips[i];`) dentro do `for`.',
+    ],
+    checks: [
+      {
+        id: 'uses-for-length',
+        label: 'Percorreu `chips` dinamicamente com `for` e `.length`',
+        verify: ({ code }) => {
+          const passed =
+            /\bfor\s*\(/.test(code) && /chips\.length/.test(code);
+          return {
+            passed,
+            detail: passed
+              ? 'Laço baseado em chips.length detectado.'
+              : 'Use `for (...; i < chips.length; ...)`.',
+          };
+        },
+      },
+      {
+        id: 'soma-padrao-100',
+        label: 'Para `[15, 25, 40, 20]`, `energiaTotal` resulta em `100`',
+        verify: ({ runWithInputs }) => {
+          const sim = runWithInputs({ chips: [15, 25, 40, 20] });
+          const v = sim.variables.energiaTotal;
+          const passed = !sim.error && Boolean(v) && v.value === 100;
+          return {
+            passed,
+            detail: sim.error || `Total: ${v?.formattedValue}`,
+          };
+        },
+      },
+      {
+        id: 'soma-dinamica-50',
+        label: 'Para `[10, 10, 30]`, `energiaTotal` resulta em `50`',
+        verify: ({ runWithInputs }) => {
+          const sim = runWithInputs({ chips: [10, 10, 30] });
+          const v = sim.variables.energiaTotal;
+          const passed = !sim.error && Boolean(v) && v.value === 50;
+          return {
+            passed,
+            detail: sim.error || `Total: ${v?.formattedValue}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'arr-3-busca-maior',
+    phaseId: 'phase-5',
+    order: 3,
+    title: 'Busca do Maior Valor',
+    concept: 'Algoritmo de Busca em Vetor',
+    prompt:
+      'Dado o vetor `const leituras = [18, 42, 27, 65, 31];`, encontre automaticamente o maior valor percorrendo a lista com `for` e `if`, armazenando o resultado em `let maiorLeitura = leituras[0];`.',
+    objectiveSummary:
+      'Compare `leituras[i] > maiorLeitura` dentro do `for` e atualize `maiorLeitura`.',
+    starterCode: `const leituras = [18, 42, 27, 65, 31];
+let maiorLeitura = leituras[0];
+
+for (let i = 0; i < leituras.length; i++) {
+  // Se leituras[i] for maior que maiorLeitura, atualize maiorLeitura:
+  
+}`,
+    solutionExample: `const leituras = [18, 42, 27, 65, 31];
+let maiorLeitura = leituras[0];
+
+for (let i = 0; i < leituras.length; i++) {
+  if (leituras[i] > maiorLeitura) {
+    maiorLeitura = leituras[i];
+  }
+}`,
+    quickHelpers: [
+      {
+        label: 'if (leituras[i] > maiorLeitura)',
+        snippet:
+          'if (leituras[i] > maiorLeitura) {\n  maiorLeitura = leituras[i];\n}',
+      },
+    ],
+    hints: [
+      'Começamos assumindo que o primeiro item (`leituras[0]`) é o maior até encontrarmos outro maior.',
+      'A cada passo do `for`, teste: `if (leituras[i] > maiorLeitura)`.',
+      'Quando a condição for verdadeira, atualize: `maiorLeitura = leituras[i];`.',
+    ],
+    checks: [
+      {
+        id: 'uses-for-if',
+        label: 'Combinou laço `for` e decisão `if` na busca',
+        verify: ({ code }) => {
+          const passed = /\bfor\s*\(/.test(code) && /\bif\s*\(/.test(code);
+          return {
+            passed,
+            detail: passed
+              ? 'Busca iterativa detectada.'
+              : 'Use `for` com `if` para comparar cada leitura.',
+          };
+        },
+      },
+      {
+        id: 'maior-65',
+        label: 'Para `[18, 42, 27, 65, 31]`, `maiorLeitura` é `65`',
+        verify: ({ runWithInputs }) => {
+          const sim = runWithInputs({ leituras: [18, 42, 27, 65, 31] });
+          const v = sim.variables.maiorLeitura;
+          const passed = !sim.error && Boolean(v) && v.value === 65;
+          return {
+            passed,
+            detail: sim.error || `Resultado: ${v?.formattedValue}`,
+          };
+        },
+      },
+      {
+        id: 'maior-99',
+        label: 'Para `[5, 99, 12]`, `maiorLeitura` é `99`',
+        verify: ({ runWithInputs }) => {
+          const sim = runWithInputs({ leituras: [5, 99, 12] });
+          const v = sim.variables.maiorLeitura;
+          const passed = !sim.error && Boolean(v) && v.value === 99;
+          return {
+            passed,
+            detail: sim.error || `Resultado: ${v?.formattedValue}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'arr-4-filtro-logico',
+    phaseId: 'phase-5',
+    order: 4,
+    title: 'Filtragem Lógica de Baterias',
+    concept: 'Filtragem em Coleções (.push + if)',
+    prompt:
+      'Dado `const baterias = [15, 80, 25, 95, 40];`, filtre apenas as baterias carregadas (`>= 50`). Para cada item aprovado no `for`, adicione-o com `aprovadas.push(baterias[i]);` e salve o total em `let qtdAprovadas = aprovadas.length;`.',
+    objectiveSummary:
+      'Adicione em `aprovadas` somente valores `>= 50` e calcule `qtdAprovadas`.',
+    starterCode: `const baterias = [15, 80, 25, 95, 40];
+const aprovadas = [];
+
+for (let i = 0; i < baterias.length; i++) {
+  // Se baterias[i] >= 50, faça aprovadas.push(baterias[i]);
+}
+
+let qtdAprovadas = aprovadas.length;`,
+    solutionExample: `const baterias = [15, 80, 25, 95, 40];
+const aprovadas = [];
+
+for (let i = 0; i < baterias.length; i++) {
+  if (baterias[i] >= 50) {
+    aprovadas.push(baterias[i]);
+  }
+}
+
+let qtdAprovadas = aprovadas.length;`,
+    quickHelpers: [
+      {
+        label: 'if (baterias[i] >= 50) aprovadas.push(...)',
+        snippet:
+          'if (baterias[i] >= 50) {\n  aprovadas.push(baterias[i]);\n}',
+      },
+    ],
+    hints: [
+      'O método `.push(valor)` insere um novo elemento ao final do vetor `aprovadas`.',
+      'Dentro do `for`, verifique `if (baterias[i] >= 50)` antes de chamar `aprovadas.push(baterias[i]);`.',
+      'Com `[15, 80, 25, 95, 40]`, apenas `[80, 95]` passam no critério e `qtdAprovadas` será `2`.',
+    ],
+    checks: [
+      {
+        id: 'filtro-padrao',
+        label: 'Para `[15, 80, 25, 95, 40]`, `aprovadas` é `[80, 95]` e `qtdAprovadas` é `2`',
+        verify: ({ runWithInputs }) => {
+          const sim = runWithInputs({ baterias: [15, 80, 25, 95, 40] });
+          const arr = sim.variables.aprovadas;
+          const qtd = sim.variables.qtdAprovadas;
+          const passed =
+            !sim.error &&
+            Boolean(arr) &&
+            Array.isArray(arr.value) &&
+            JSON.stringify(arr.value) === JSON.stringify([80, 95]) &&
+            Boolean(qtd) &&
+            qtd.value === 2;
+          return {
+            passed,
+            detail:
+              sim.error ||
+              `aprovadas=${arr?.formattedValue} · qtd=${qtd?.formattedValue}`,
+          };
+        },
+      },
+      {
+        id: 'filtro-alternativo',
+        label: 'Para `[60, 10, 50]`, `aprovadas` é `[60, 50]` e `qtdAprovadas` é `2`',
+        verify: ({ runWithInputs }) => {
+          const sim = runWithInputs({ baterias: [60, 10, 50] });
+          const arr = sim.variables.aprovadas;
+          const qtd = sim.variables.qtdAprovadas;
+          const passed =
+            !sim.error &&
+            Boolean(arr) &&
+            Array.isArray(arr.value) &&
+            JSON.stringify(arr.value) === JSON.stringify([60, 50]) &&
+            Boolean(qtd) &&
+            qtd.value === 2;
+          return {
+            passed,
+            detail:
+              sim.error ||
+              `aprovadas=${arr?.formattedValue} · qtd=${qtd?.formattedValue}`,
+          };
+        },
+      },
+    ],
+  },
+];
+
 export const CURRICULUM_PHASES: CurriculumPhase[] = [
   {
     id: 'phase-1',
@@ -1291,6 +1627,21 @@ export const CURRICULUM_PHASES: CurriculumPhase[] = [
       'Generalize soluções encapsulando regras em sub-rotinas reutilizáveis com parâmetros, retornos booleanos e composição entre funções.',
     availability: 'AVAILABLE',
     codeChallenges: FUNCTION_CHALLENGES,
+    includesRobotArena: false,
+  },
+  {
+    id: 'phase-5',
+    phaseNumber: 5,
+    dayLabel: 'Fase 5',
+    kind: 'ARRAYS',
+    pillar: 'Organização de Dados e Busca em Listas',
+    title: 'Listas, Vetores e Filtragem (Arrays)',
+    shortTitle: 'Vetores e Busca',
+    concept: 'array, índices, .length, busca e filtragem',
+    description:
+      'Estruture múltiplos valores em vetores, acesse posições por índice e crie algoritmos de soma, busca do maior elemento e filtragem lógica.',
+    availability: 'AVAILABLE',
+    codeChallenges: ARRAY_CHALLENGES,
     includesRobotArena: false,
   },
 ];

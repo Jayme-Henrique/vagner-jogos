@@ -162,11 +162,12 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ onClose }) => {
               Objetivo da Jornada
             </h3>
             <p className="mt-1">
-              Avance pelas <strong className="text-slate-900">4 fases de Pensamento Computacional</strong>:{' '}
+              Avance pelas <strong className="text-slate-900">5 fases de Pensamento Computacional</strong>:{' '}
               <strong className="text-slate-900">Abstração e Variáveis</strong> (Fase 1),{' '}
               <strong className="text-slate-900">Padrões, Laços for/while e Arena do Robô</strong> (Fase 2),{' '}
-              <strong className="text-slate-900">Decomposição e Decisões if/else</strong> (Fase 3) e{' '}
-              <strong className="text-slate-900">Modularização e Funções</strong> (Fase 4).
+              <strong className="text-slate-900">Decomposição e Decisões if/else</strong> (Fase 3),{' '}
+              <strong className="text-slate-900">Modularização e Funções</strong> (Fase 4) e{' '}
+              <strong className="text-slate-900">Vetores e Filtragem (Arrays)</strong> (Fase 5).
             </p>
           </div>
 
