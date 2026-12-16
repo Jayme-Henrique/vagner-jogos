@@ -5,7 +5,8 @@ export type PhaseKind =
   | 'LOOPS'
   | 'CONDITIONALS'
   | 'FUNCTIONS'
-  | 'ARRAYS';
+  | 'ARRAYS'
+  | 'OBJECTS';
 
 export type PhaseAvailability = 'AVAILABLE' | 'UPCOMING';
 

@@ -42,6 +42,30 @@ interface CodeLabWorkspaceProps {
   onShowPhaseSummary: () => void;
 }
 
+function renderInlineCode(
+  text: string,
+  tone: 'neutral' | 'amber' = 'neutral'
+): React.ReactNode {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+      return (
+        <code
+          key={i}
+          className={`px-1.5 py-0.5 rounded font-mono text-[0.9em] ${
+            tone === 'amber'
+              ? 'bg-amber-100/90 text-amber-950 border border-amber-200/80'
+              : 'bg-slate-100 text-slate-900 border border-slate-200/80'
+          }`}
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
 export const CodeLabWorkspace: React.FC<CodeLabWorkspaceProps> = ({
   phase,
   challengeProgress,
@@ -320,7 +344,7 @@ export const CodeLabWorkspace: React.FC<CodeLabWorkspaceProps> = ({
               {currentChallenge.order}. {currentChallenge.title}
             </h2>
             <p className="text-sm text-slate-700 leading-relaxed">
-              {currentChallenge.prompt}
+              {renderInlineCode(currentChallenge.prompt)}
             </p>
           </div>
 
@@ -429,7 +453,7 @@ export const CodeLabWorkspace: React.FC<CodeLabWorkspaceProps> = ({
                   .slice(0, hintsRevealed)
                   .map((hint, idx) => (
                     <li key={idx} className="leading-relaxed">
-                      {hint}
+                      {renderInlineCode(hint, 'amber')}
                     </li>
                   ))}
               </ol>
@@ -502,7 +526,9 @@ export const CodeLabWorkspace: React.FC<CodeLabWorkspaceProps> = ({
                     <Circle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                   )}
                   <div className="min-w-0">
-                    <span className="font-medium block">{chk.label}</span>
+                    <span className="font-medium block">
+                      {renderInlineCode(chk.label)}
+                    </span>
                     {chk.detail && (
                       <span className="block text-[11px] opacity-80 font-mono mt-0.5">
                         {chk.detail}

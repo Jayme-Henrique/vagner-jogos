@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock,
   Cpu,
+  Database,
   GitBranch,
   Layers,
   Lightbulb,
@@ -45,6 +46,7 @@ const PHASE_ICON: Record<PhaseKind, React.ReactNode> = {
   CONDITIONALS: <GitBranch className="w-5 h-5" />,
   FUNCTIONS: <Cpu className="w-5 h-5" />,
   ARRAYS: <Layers className="w-5 h-5" />,
+  OBJECTS: <Database className="w-5 h-5" />,
 };
 
 export const ProgressionMap: React.FC<ProgressionMapProps> = ({
@@ -82,10 +84,10 @@ export const ProgressionMap: React.FC<ProgressionMapProps> = ({
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
           <p className="text-xs font-medium text-slate-500">
-            Pensamento Computacional em 5 Fases · Turma IIW2026A
+            Pensamento Computacional em 6 Fases · Turma IIW2026A
           </p>
           <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 leading-[1.12]">
-            Domine o pensamento lógico em cinco fases práticas.
+            Domine o pensamento lógico em seis fases práticas.
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
             Cada fase desenvolve um pilar do pensamento computacional:{' '}
@@ -93,8 +95,9 @@ export const ProgressionMap: React.FC<ProgressionMapProps> = ({
             <strong className="text-slate-800">Padrões e Repetições</strong>{' '}
             (com a Arena do Robô),{' '}
             <strong className="text-slate-800">Decomposição e Decisões</strong>,{' '}
-            <strong className="text-slate-800">Modularização com Funções</strong> e{' '}
-            <strong className="text-slate-800">Organização em Vetores</strong>.
+            <strong className="text-slate-800">Modularização com Funções</strong>,{' '}
+            <strong className="text-slate-800">Organização em Vetores</strong> e{' '}
+            <strong className="text-slate-800">Modelagem com Objetos</strong>.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -208,7 +211,7 @@ export const ProgressionMap: React.FC<ProgressionMapProps> = ({
               id="progression-map-heading"
               className="text-xl sm:text-2xl font-display font-bold text-slate-900"
             >
-              Mapa das 5 Fases de Pensamento Computacional
+              Mapa das 6 Fases de Pensamento Computacional
             </h2>
             <p className="text-sm text-slate-600 mt-0.5">
               Cada etapa trabalha um fundamento lógico-computacional diferente.

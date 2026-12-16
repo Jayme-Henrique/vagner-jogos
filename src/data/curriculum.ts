@@ -104,7 +104,7 @@ let ativo = true;`,
     title: 'Reatribuição e Recarga',
     concept: 'Manipulação de Variáveis (let)',
     prompt:
-      'O robô começa com `let bateria = 40;`. Atualize o valor de `bateria` somando `60` para atingir `100`, e crie uma variável `let modoTurbo = true;`.',
+      'O robô começa com `let bateria = 40;`. Atualize o valor de `bateria` somando `60` para atingir `100`, e atualize `modoTurbo` para `true`.',
     objectiveSummary:
       'Inicie `bateria = 40`, manipule somando `+ 60` para chegar a `100` e defina `modoTurbo = true`.',
     starterCode: `let bateria = 40;
@@ -117,12 +117,12 @@ let modoTurbo = true;`,
     quickHelpers: [
       { label: 'bateria = bateria + 60;', snippet: 'bateria = bateria + 60;' },
       { label: 'bateria += 60;', snippet: 'bateria += 60;' },
-      { label: 'modoTurbo = true;', snippet: 'let modoTurbo = true;' },
+      { label: 'modoTurbo = true;', snippet: 'modoTurbo = true;' },
     ],
     hints: [
       'Variáveis declaradas com `let` podem receber um novo valor sem repetir a palavra `let`.',
       'Você pode escrever `bateria = bateria + 60;` (ou `bateria += 60;`) na linha abaixo da declaração.',
-      'Não se esqueça de alterar `modoTurbo` para `true` (booleano).',
+      'Altere a última linha para `let modoTurbo = true;` (ou reatribua `modoTurbo = true;` sem repetir `let`).',
     ],
     checks: [
       {
@@ -185,12 +185,12 @@ let chipsRestantes = 5 - 2;`,
     quickHelpers: [
       { label: 'setor + "-" + numero', snippet: 'setor + "-" + numero' },
       { label: 'Template string', snippet: '`${setor}-${numero}`' },
-      { label: '5 - 2', snippet: 'let chipsRestantes = 5 - 2;' },
+      { label: 'chipsRestantes = 5 - 2;', snippet: 'chipsRestantes = 5 - 2;' },
     ],
     hints: [
       'Para unir textos (`string`) com um traço no meio, use o operador `+`: `setor + "-" + numero`.',
-      'Você também pode usar template string com crases: `` `${setor}-${numero}` ``.',
-      'Para `chipsRestantes`, altere a linha final para `let chipsRestantes = 5 - 2;`.',
+      'Você também pode usar template string com crases: `${setor}-${numero}`.',
+      'Na última linha, troque `5` por `5 - 2` (ficando `let chipsRestantes = 5 - 2;`) para resultar em `3`.',
     ],
     checks: [
       {
@@ -250,15 +250,15 @@ let restante = capacidadeMax - cargaAtual;
 let pronto = restante <= 25;`,
     quickHelpers: [
       {
-        label: 'capacidadeMax - cargaAtual',
-        snippet: 'let restante = capacidadeMax - cargaAtual;',
+        label: 'restante = capacidadeMax - cargaAtual;',
+        snippet: 'restante = capacidadeMax - cargaAtual;',
       },
-      { label: 'restante <= 25', snippet: 'let pronto = restante <= 25;' },
+      { label: 'pronto = restante <= 25;', snippet: 'pronto = restante <= 25;' },
     ],
     hints: [
       'Em vez de digitar `25` direto, faça a conta usando as variáveis: `capacidadeMax - cargaAtual`.',
       'Uma comparação como `restante <= 25` produz automaticamente um valor `boolean` (`true` ou `false`).',
-      'Confira os nomes exatos: `capacidadeMax`, `cargaAtual`, `restante` e `pronto`.',
+      'Substitua os valores iniciais nas duas últimas linhas (ou reatribua sem repetir `let`): `restante = capacidadeMax - cargaAtual` e `pronto = restante <= 25`.',
     ],
     checks: [
       {
@@ -332,7 +332,7 @@ for (let i = 0; i < 5; i++) {
       { label: 'console.log', snippet: 'console.log("Passo", passos);' },
     ],
     hints: [
-      'A condição `i < 1` faz o laço rodar apenas 1 vez. Troque `1` pela quantidade de passos desejada.',
+      'No cabeçalho do `for`, a condição `i < 1` faz o laço rodar apenas 1 vez. Troque `1` por `5` para repetir 5 vezes.',
       'Com `for (let i = 0; i < 5; i++)`, o bloco interno é repetido exatamente 5 vezes (para `i` = 0, 1, 2, 3 e 4).',
       'Dentro do bloco `for`, mantenha `passos = passos + 1;` (ou `passos++;`).',
     ],
@@ -394,7 +394,7 @@ for (let i = 0; i < 4; i++) {
     ],
     hints: [
       'O cabeçalho `for (let i = 0; i < 4; i++)` já executa 4 vezes.',
-      'Dentro das chaves `{ ... }`, atualize as duas variáveis: `energiaTotal = energiaTotal + 25;` e `chipsColetados = chipsColetados + 1;`.',
+      'Dentro das chaves `{ ... }` do `for`, atualize as duas variáveis: `energiaTotal += 25;` e `chipsColetados += 1;`.',
       'Ao final das 4 voltas, `25 × 4` resultará em `100`!',
     ],
     checks: [
@@ -1180,7 +1180,7 @@ function pontuacaoTotal(chips, bonus) {
     ],
     hints: [
       'A grande vantagem de modularizar em funções é poder chamar uma função já pronta dentro de outra!',
-      'Dentro de `pontuacaoTotal(chips, bonus)`, escreva `let base = pontosPorChip(chips);` e depois `return base + bonus;`.',
+      'Dentro de `pontuacaoTotal(chips, bonus)`, substitua `return 0;` por `return pontosPorChip(chips) + bonus;`.',
       'Não multiplique por `100` manualmente dentro de `pontuacaoTotal` — reutilize `pontosPorChip(chips)`.',
     ],
     checks: [
@@ -1255,9 +1255,9 @@ const totalSetores = setores.length;`,
       { label: 'setores.length', snippet: 'setores.length' },
     ],
     hints: [
-      'Em listas (`arrays`), a contagem das posições sempre começa no índice `0`: o primeiro item é `setores[0]` ("Lab").',
+      'Em listas (`arrays`), a contagem das posições sempre começa no índice `0`: substitua `""` por `setores[0]` em `primeiroSetor`.',
       'Com 3 itens, os índices válidos são `0`, `1` e `2`. Portanto, o último item é `setores[2]` ("Reator").',
-      'A propriedade `.length` retorna automaticamente quantos elementos existem no vetor (`setores.length` = `3`).',
+      'A propriedade `.length` retorna quantos elementos existem no vetor: substitua `0` por `setores.length` em `totalSetores`.',
     ],
     checks: [
       {
@@ -1566,6 +1566,358 @@ let qtdAprovadas = aprovadas.length;`,
   },
 ];
 
+export const OBJECT_CHALLENGES: CodeChallengeConfig[] = [
+  {
+    id: 'obj-1-registro-robo',
+    phaseId: 'phase-6',
+    order: 1,
+    title: 'Registro de Entidade (Objeto Literal)',
+    concept: 'Objeto, Chaves e Notação de Ponto',
+    prompt:
+      'Modele os dados completos do robô em um único objeto `const robo = { ... };` com `nome: "Atlas"`, `energia: 100` e `escudo: true`. Em seguida, leia a energia do objeto em `const energiaInicial = robo.energia;`.',
+    objectiveSummary:
+      'Configure `robo` (`nome: "Atlas"`, `energia: 100`, `escudo: true`) e leia `robo.energia`.',
+    starterCode: `const robo = {
+  nome: "Atlas",
+  energia: 0,
+  escudo: false
+};
+
+const energiaInicial = 0;`,
+    solutionExample: `const robo = {
+  nome: "Atlas",
+  energia: 100,
+  escudo: true
+};
+
+const energiaInicial = robo.energia;`,
+    quickHelpers: [
+      { label: 'energia: 100,', snippet: 'energia: 100,' },
+      { label: 'escudo: true', snippet: 'escudo: true' },
+      { label: 'robo.energia', snippet: 'robo.energia' },
+    ],
+    hints: [
+      'Um objeto agrupa várias propriedades relacionadas dentro de chaves `{ chave: valor }`, separadas por vírgula.',
+      'Altere as propriedades dentro de `robo` para `energia: 100,` e `escudo: true`.',
+      'Na última linha, troque `0` por `robo.energia` para ler a propriedade usando notação de ponto.',
+    ],
+    checks: [
+      {
+        id: 'robo-objeto-completo',
+        label: '`robo` modelado como objeto com `nome: "Atlas"`, `energia: 100` e `escudo: true`',
+        verify: ({ variables }) => {
+          const v = variables.robo;
+          const obj =
+            v && typeof v.value === 'object' && v.value !== null && !Array.isArray(v.value)
+              ? (v.value as Record<string, unknown>)
+              : null;
+          const passed =
+            Boolean(obj) &&
+            obj?.nome === 'Atlas' &&
+            obj?.energia === 100 &&
+            obj?.escudo === true;
+          return {
+            passed,
+            detail: v ? `Atual: ${v.formattedValue}` : 'Objeto `robo` não encontrado.',
+          };
+        },
+      },
+      {
+        id: 'energia-inicial-ponto',
+        label: '`energiaInicial` lida dinamicamente via `robo.energia` (`100`)',
+        verify: ({ variables, code }) => {
+          const v = variables.energiaInicial;
+          const usesDot = /robo\.energia/.test(code);
+          const passed = usesDot && Boolean(v) && v.value === 100;
+          return {
+            passed,
+            detail: !usesDot
+              ? 'Use `robo.energia` em vez de digitar `100` diretamente.'
+              : `Atual: ${v?.formattedValue}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'obj-2-atualizar-estado',
+    phaseId: 'phase-6',
+    order: 2,
+    title: 'Atualização de Estado em Objeto',
+    concept: 'Mutação Segura de Propriedades',
+    prompt:
+      'Crie a função `function aplicarDano(robo, dano) { ... }` que recebe um objeto `robo` (com `energia`) e um número `dano`. Subtraia `dano` de `robo.energia`, impeça que fique menor que `0` e retorne o objeto `robo`.',
+    objectiveSummary:
+      'Reduza `robo.energia` pelo valor de `dano` (com mínimo `0`) e retorne `robo`.',
+    starterCode: `function aplicarDano(robo, dano) {
+  // Subtraia dano de robo.energia (sem deixar menor que 0) e retorne robo:
+  return robo;
+}`,
+    solutionExample: `function aplicarDano(robo, dano) {
+  robo.energia = robo.energia - dano;
+  if (robo.energia < 0) {
+    robo.energia = 0;
+  }
+  return robo;
+}`,
+    quickHelpers: [
+      { label: 'robo.energia -= dano;', snippet: 'robo.energia -= dano;' },
+      {
+        label: 'if (robo.energia < 0)',
+        snippet: 'if (robo.energia < 0) {\n  robo.energia = 0;\n}',
+      },
+    ],
+    hints: [
+      'Você pode atualizar uma propriedade de um objeto recebido por parâmetro com `robo.energia -= dano;` (ou `robo.energia = robo.energia - dano;`).',
+      'Depois de subtrair, proteja o limite mínimo com `if (robo.energia < 0) { robo.energia = 0; }`.',
+      'Finalize a função retornando o próprio objeto atualizado: `return robo;`.',
+    ],
+    checks: [
+      {
+        id: 'dano-normal',
+        label: '`aplicarDano({ nome: "Atlas", energia: 100 }, 35)` reduz `energia` para `65`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('aplicarDano', { nome: 'Atlas', energia: 100 }, 35);
+          const ret = res.returnValue as Record<string, unknown> | undefined;
+          const passed =
+            res.ok &&
+            Boolean(ret) &&
+            typeof ret === 'object' &&
+            ret.nome === 'Atlas' &&
+            ret.energia === 65;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'dano-limite-zero',
+        label: '`aplicarDano({ nome: "Atlas", energia: 20 }, 50)` limita `energia` em `0`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('aplicarDano', { nome: 'Atlas', energia: 20 }, 50);
+          const ret = res.returnValue as Record<string, unknown> | undefined;
+          const passed =
+            res.ok &&
+            Boolean(ret) &&
+            typeof ret === 'object' &&
+            ret.energia === 0;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'obj-3-catalogo-modulos',
+    phaseId: 'phase-6',
+    order: 3,
+    title: 'Lista de Objetos (Módulos Ativos)',
+    concept: 'Vetores de Registros Estruturados',
+    prompt:
+      'Combine listas e objetos! Implemente `function somarEnergiaAtivos(modulos) { ... }` recebendo um vetor de objetos `{ nome, carga, ativo }`. Percorra com `for` e retorne a soma de `modulos[i].carga` apenas dos módulos com `modulos[i].ativo === true`.',
+    objectiveSummary:
+      'Percorra `modulos` e some `modulos[i].carga` quando `modulos[i].ativo === true`.',
+    starterCode: `function somarEnergiaAtivos(modulos) {
+  let total = 0;
+  for (let i = 0; i < modulos.length; i++) {
+    // Se modulos[i].ativo === true, some modulos[i].carga em total:
+    
+  }
+  return total;
+}`,
+    solutionExample: `function somarEnergiaAtivos(modulos) {
+  let total = 0;
+  for (let i = 0; i < modulos.length; i++) {
+    if (modulos[i].ativo === true) {
+      total += modulos[i].carga;
+    }
+  }
+  return total;
+}`,
+    quickHelpers: [
+      {
+        label: 'if (modulos[i].ativo === true)',
+        snippet:
+          'if (modulos[i].ativo === true) {\n  total += modulos[i].carga;\n}',
+      },
+    ],
+    hints: [
+      'Cada item `modulos[i]` dentro da lista é um objeto; acesse suas propriedades com ponto: `modulos[i].ativo` e `modulos[i].carga`.',
+      'Dentro do `for`, teste `if (modulos[i].ativo === true) { total += modulos[i].carga; }`.',
+      'Mantenha `return total;` logo após o fechamento do laço `for`.',
+    ],
+    checks: [
+      {
+        id: 'uses-for-dot',
+        label: 'Percorreu `modulos` com `for` acessando `.ativo` e `.carga`',
+        verify: ({ code }) => {
+          const passed =
+            /\bfor\s*\(/.test(code) && /\.ativo/.test(code) && /\.carga/.test(code);
+          return {
+            passed,
+            detail: passed
+              ? 'Iteração sobre propriedades detectada.'
+              : 'Use `for` acessando `modulos[i].ativo` e `modulos[i].carga`.',
+          };
+        },
+      },
+      {
+        id: 'soma-ativos-70',
+        label: 'Soma apenas os módulos ativos (retorna `70` para `[30(true), 50(false), 40(true)]`)',
+        verify: ({ callFunction }) => {
+          const res = callFunction('somarEnergiaAtivos', [
+            { nome: 'Solar', carga: 30, ativo: true },
+            { nome: 'Auxiliar', carga: 50, ativo: false },
+            { nome: 'Núcleo', carga: 40, ativo: true },
+          ]);
+          const passed = res.ok && res.returnValue === 70;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'soma-nenhum-ativo',
+        label: 'Retorna `0` quando todos os módulos estão inativos',
+        verify: ({ callFunction }) => {
+          const res = callFunction('somarEnergiaAtivos', [
+            { nome: 'A', carga: 25, ativo: false },
+            { nome: 'B', carga: 60, ativo: false },
+          ]);
+          const passed = res.ok && res.returnValue === 0;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'obj-4-relatorio-missao',
+    phaseId: 'phase-6',
+    order: 4,
+    title: 'Relatório Estruturado de Missões',
+    concept: 'Agregação em Objeto de Resumo',
+    prompt:
+      'Complete `function gerarRelatorio(missoes) { ... }` que recebe uma lista de objetos `{ titulo, concluida }`. Conte quantas missões têm `concluida === true` e quantas estão pendentes, retornando `{ total, concluidas, pendentes }`.',
+    objectiveSummary:
+      'Conte `concluidas` e `pendentes` no `for` e retorne o objeto `{ total, concluidas, pendentes }`.',
+    starterCode: `function gerarRelatorio(missoes) {
+  let concluidas = 0;
+  let pendentes = 0;
+
+  for (let i = 0; i < missoes.length; i++) {
+    // Conte concluidas e pendentes com if / else:
+    
+  }
+
+  return {
+    total: missoes.length,
+    concluidas: concluidas,
+    pendentes: pendentes
+  };
+}`,
+    solutionExample: `function gerarRelatorio(missoes) {
+  let concluidas = 0;
+  let pendentes = 0;
+
+  for (let i = 0; i < missoes.length; i++) {
+    if (missoes[i].concluida === true) {
+      concluidas += 1;
+    } else {
+      pendentes += 1;
+    }
+  }
+
+  return {
+    total: missoes.length,
+    concluidas: concluidas,
+    pendentes: pendentes
+  };
+}`,
+    quickHelpers: [
+      {
+        label: 'if (missoes[i].concluida === true)',
+        snippet:
+          'if (missoes[i].concluida === true) {\n  concluidas += 1;\n} else {\n  pendentes += 1;\n}',
+      },
+    ],
+    hints: [
+      'Dentro do `for`, teste `if (missoes[i].concluida === true)` para somar `1` em `concluidas`.',
+      'No ramo `else`, some `1` em `pendentes` (`pendentes += 1;`).',
+      'O objeto retornado ao final usa `missoes.length` para `total`, além dos dois contadores acumulados.',
+    ],
+    checks: [
+      {
+        id: 'relatorio-misto',
+        label: 'Para 2 concluídas e 1 pendente, retorna `{ total: 3, concluidas: 2, pendentes: 1 }`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('gerarRelatorio', [
+            { titulo: 'M1', concluida: true },
+            { titulo: 'M2', concluida: false },
+            { titulo: 'M3', concluida: true },
+          ]);
+          const ret = res.returnValue as Record<string, unknown> | undefined;
+          const passed =
+            res.ok &&
+            Boolean(ret) &&
+            ret?.total === 3 &&
+            ret?.concluidas === 2 &&
+            ret?.pendentes === 1;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'relatorio-vazio',
+        label: 'Para lista vazia `[]`, retorna `{ total: 0, concluidas: 0, pendentes: 0 }`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('gerarRelatorio', []);
+          const ret = res.returnValue as Record<string, unknown> | undefined;
+          const passed =
+            res.ok &&
+            Boolean(ret) &&
+            ret?.total === 0 &&
+            ret?.concluidas === 0 &&
+            ret?.pendentes === 0;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'relatorio-pendentes',
+        label: 'Para 2 pendentes, retorna `{ total: 2, concluidas: 0, pendentes: 2 }`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('gerarRelatorio', [
+            { titulo: 'M1', concluida: false },
+            { titulo: 'M2', concluida: false },
+          ]);
+          const ret = res.returnValue as Record<string, unknown> | undefined;
+          const passed =
+            res.ok &&
+            Boolean(ret) &&
+            ret?.total === 2 &&
+            ret?.concluidas === 0 &&
+            ret?.pendentes === 2;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+];
+
 export const CURRICULUM_PHASES: CurriculumPhase[] = [
   {
     id: 'phase-1',
@@ -1642,6 +1994,21 @@ export const CURRICULUM_PHASES: CurriculumPhase[] = [
       'Estruture múltiplos valores em vetores, acesse posições por índice e crie algoritmos de soma, busca do maior elemento e filtragem lógica.',
     availability: 'AVAILABLE',
     codeChallenges: ARRAY_CHALLENGES,
+    includesRobotArena: false,
+  },
+  {
+    id: 'phase-6',
+    phaseNumber: 6,
+    dayLabel: 'Fase 6',
+    kind: 'OBJECTS',
+    pillar: 'Modelagem de Dados e Estruturas Compostas',
+    title: 'Objetos, Registros e Relatórios',
+    shortTitle: 'Modelagem com Objetos',
+    concept: 'objetos { chave: valor }, notação de ponto e listas de objetos',
+    description:
+      'Modele entidades reais agrupando atributos em objetos, atualize estados com segurança e combine vetores com registros estruturados para gerar relatórios.',
+    availability: 'AVAILABLE',
+    codeChallenges: OBJECT_CHALLENGES,
     includesRobotArena: false,
   },
 ];

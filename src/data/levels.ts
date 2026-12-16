@@ -43,7 +43,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Iniciante',
     description:
       'Divida o trajeto em partes menores: atravesse o corredor inferior, suba pelo eixo central e alcance a saída.',
-    hint: 'Colete os dois chips ao longo do caminho. Você precisa fazer apenas duas curvas.',
+    hint: 'Avance 3 casas pelo corredor inferior (coletando o 1º chip no caminho), vire à esquerda para subir 3 casas até o 2º chip e vire à direita para avançar 2 casas até o portal.',
     rows: 6,
     cols: 6,
     start: { row: 4, col: 0 },
@@ -122,7 +122,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Intermediário',
     description:
       'Esteiras rolantes empurram o robô automaticamente na direção da seta. Use-as a seu favor e evite cair no fosso!',
-    hint: 'Avance na primeira esteira para ganhar impulso até o chip 1, contorne o fosso pela direita e use a esteira superior.',
+    hint: 'Avance na esteira inicial (seta →) para pegar o chip 1. Depois vire à direita e suba pela coluna 4 até o chip 2, entre na esteira superior (seta ↑) e avance ao portal. Para bater a meta de 8 blocos, use Repetir 2× [Avançar, Virar Esq., Avançar] após virar à direita.',
     rows: 6,
     cols: 6,
     start: { row: 5, col: 1 },
@@ -167,7 +167,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Intermediário',
     description:
       'O portal está protegido por portões de energia. Use o comando Pular para atravessar lasers e acione a chave primeiro.',
-    hint: 'Salte a barreira inicial, atravesse o fosso, pise na chave amarela para abrir o portão e avance até o portal.',
+    hint: 'Salte o laser inicial até o chip 1, vire à direita e dê 2 saltos para cruzar o fosso. Desça à chave amarela, colete o chip 2 à direita (use Repetir 2× [Avançar, Virar Esq.] para economizar blocos) e dê 2 saltos finais até o portal.',
     rows: 6,
     cols: 6,
     start: { row: 5, col: 0 },
@@ -210,7 +210,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Intermediário',
     description:
       'Setores isolados são conectados apenas por portais de teleporte. Combine saltos, esteira e chave para abrir o setor final.',
-    hint: 'Colete o chip 1 e entre no teleporte TP1. Ao chegar no setor superior, salte o laser, use a esteira e pise na chave.',
+    hint: 'Salte até o chip 1 e desça ao teleporte TP1. No setor superior direito, salte o laser até o chip 2, entre na esteira (seta ↓) e siga à esquerda até a chave. Depois desça ao chip 3, salte para o portão aberto e avance à saída.',
     rows: 7,
     cols: 7,
     start: { row: 0, col: 0 },
@@ -264,7 +264,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Avançado',
     description:
       'Cada degrau desta câmara exige avançar, virar e saltar um obstáculo. Descubra o padrão e resolva com um único laço 3×.',
-    hint: 'Use Repetir 3× [Avançar, Virar Dir., Pular, Virar Esq.]. Depois deixe a esteira alinhar você com a chave e o portão.',
+    hint: 'Use Repetir 3× [Avançar, Virar Dir., Pular, Virar Esq.] para subir a escada de chips. Depois avance na esteira (ela alinha você abaixo da chave), avance mais 1 casa para pisar na chave, vire à esquerda, avance e pule o portão até a saída.',
     rows: 7,
     cols: 7,
     start: { row: 6, col: 0 },
@@ -321,7 +321,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Avançado',
     description:
       'Fossos abertos, lasers e um portão trancado exigem precisão cirúrgica. Planeje a rota completa antes de executar.',
-    hint: 'Desça até o chip 1, salte o fosso para leste até o chip 2, salte o laser para acionar a chave e siga pelo corredor inferior.',
+    hint: 'Salte até o chip 1, vire à esquerda e salte o fosso para leste até o chip 2. Desça saltando o laser até a chave amarela, entre no corredor inferior, salte pelo portão aberto até o chip 3 e dê o salto final sobre o fosso até a saída.',
     rows: 7,
     cols: 7,
     start: { row: 0, col: 0 },
@@ -370,7 +370,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Mestre',
     description:
       'Um tabuleiro 8×8 dividido em três setores com dois teleportes distintos e esteiras que redirecionam sua trajetória.',
-    hint: 'Use a primeira esteira para alcançar TP1, salte o laser até a chave no setor superior, pegue a esteira para TP2 e salte o fosso final.',
+    hint: 'Salte para a 1ª esteira (coletando o chip 1) e avance em TP1. No setor superior, faça Repetir 2× [Virar Esq., Pular, Virar Dir., Avançar] após virar à direita para pegar a chave, passar pela esteira (chip 2), entrar em TP2 e atravessar o portão. Finalize saltando o fosso até o chip 3 e avançando à saída.',
     rows: 8,
     cols: 8,
     start: { row: 7, col: 0 },
@@ -453,7 +453,7 @@ export const LEVELS: LevelConfig[] = [
     difficulty: 'Mestre',
     description:
       'O desafio máximo da turma: 4 chips, dois teleportes, duas esteiras e um portão trancado em uma arena 8×8.',
-    hint: 'Salte para o chip 1, siga pela esteira oeste para o chip 2, salte o fosso até a chave e use TP1 e TP2 para cruzar o núcleo.',
+    hint: 'Salte o laser inicial até o chip 1, vire à esquerda e salte para a esteira do lado oeste (que empurra para o chip 2). Depois use Repetir 2× [Virar Dir., Pular, Virar Dir., Avançar, Avançar, Avançar] para subir até a chave, cruzar TP1, coletar os chips finais via esteira/TP2 e alcançar o portal.',
     rows: 8,
     cols: 8,
     start: { row: 7, col: 3 },
