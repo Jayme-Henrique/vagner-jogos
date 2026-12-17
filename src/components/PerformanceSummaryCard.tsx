@@ -33,7 +33,7 @@ export const PerformanceSummaryCard: React.FC<PerformanceSummaryCardProps> = ({
     : `Fase ${summary.phaseNumber} · ${summary.phaseTitle}`;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden text-left">
+    <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl text-left">
       {/* Header Banner */}
       <div className="bg-slate-900 text-white px-6 py-5 flex items-start justify-between gap-4">
         <div className="flex items-start gap-3.5">

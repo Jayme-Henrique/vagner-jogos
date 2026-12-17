@@ -106,6 +106,7 @@ function createDefaultJourney(): JourneyProgressState {
       'phase-4': { attempts: 0, evolutions: 0, hintsUsed: 0 },
       'phase-5': { attempts: 0, evolutions: 0, hintsUsed: 0 },
       'phase-6': { attempts: 0, evolutions: 0, hintsUsed: 0 },
+      'phase-7': { attempts: 0, evolutions: 0, hintsUsed: 0 },
     },
     difficultyMode: legacyMode,
   };
@@ -130,6 +131,7 @@ function loadJourneyProgress(): JourneyProgressState {
         'phase-4': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         'phase-5': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         'phase-6': { attempts: 0, evolutions: 0, hintsUsed: 0 },
+        'phase-7': { attempts: 0, evolutions: 0, hintsUsed: 0 },
         ...(parsed.phaseMetrics || {}),
       },
       difficultyMode:
@@ -266,8 +268,16 @@ export default function App() {
     [currentLevel]
   );
 
+  const openMap = useCallback(() => {
+    sound.playClick();
+    setStatus((prev) => (prev === 'RUNNING' ? 'PAUSED' : prev));
+    setAppView('MAP');
+    setSummaryRequest(null);
+  }, []);
+
   const openCodePhase = useCallback((phaseId: string) => {
     sound.playClick();
+    setStatus((prev) => (prev === 'RUNNING' ? 'PAUSED' : prev));
     setActiveCodePhaseId(phaseId);
     setAppView('CODE_PHASE');
     setSummaryRequest(null);
@@ -831,6 +841,7 @@ export default function App() {
       setRobot(createInitialRobotState(currentLevel));
       setStepCursor(0);
       setErrorMessage(null);
+      recordRobotExecutionAttempt(currentLevel.id);
       setStatus('PAUSED');
       return;
     }
@@ -930,20 +941,20 @@ export default function App() {
           {/* Zone 1: Single-line Brand Title */}
           <button
             type="button"
-            onClick={() => setAppView('MAP')}
+            onClick={openMap}
             className="text-lg font-display font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
             Robô Lógico
           </button>
 
-          {/* Zone 2: Concise single-line navigation links */}
+          {/* Zone 2: Concise single-line navigation links (4-5 links) */}
           <nav
             aria-label="Navegação principal"
-            className="hidden md:flex items-center gap-2.5 lg:gap-3.5 text-xs lg:text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
           >
             <button
               type="button"
-              onClick={() => setAppView('MAP')}
+              onClick={openMap}
               className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 appView === 'MAP' ? 'text-slate-900 font-semibold' : ''
               }`}
@@ -952,69 +963,12 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => openCodePhase('phase-1')}
+              onClick={() => openCodePhase(activeCodePhaseId)}
               className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-1'
-                  ? 'text-slate-900 font-semibold'
-                  : ''
+                appView === 'CODE_PHASE' ? 'text-slate-900 font-semibold' : ''
               }`}
             >
-              1 · Variáveis
-            </button>
-            <button
-              type="button"
-              onClick={() => openCodePhase('phase-2')}
-              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-2'
-                  ? 'text-slate-900 font-semibold'
-                  : ''
-              }`}
-            >
-              2 · Laços
-            </button>
-            <button
-              type="button"
-              onClick={() => openCodePhase('phase-3')}
-              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-3'
-                  ? 'text-slate-900 font-semibold'
-                  : ''
-              }`}
-            >
-              3 · Decisões
-            </button>
-            <button
-              type="button"
-              onClick={() => openCodePhase('phase-4')}
-              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-4'
-                  ? 'text-slate-900 font-semibold'
-                  : ''
-              }`}
-            >
-              4 · Funções
-            </button>
-            <button
-              type="button"
-              onClick={() => openCodePhase('phase-5')}
-              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-5'
-                  ? 'text-slate-900 font-semibold'
-                  : ''
-              }`}
-            >
-              5 · Vetores
-            </button>
-            <button
-              type="button"
-              onClick={() => openCodePhase('phase-6')}
-              className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                appView === 'CODE_PHASE' && activeCodePhaseId === 'phase-6'
-                  ? 'text-slate-900 font-semibold'
-                  : ''
-              }`}
-            >
-              6 · Objetos
+              Desafios
             </button>
             <button
               type="button"
@@ -1046,8 +1000,29 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Zone 3: 1 primary action */}
+          {/* Zone 3: 1 primary action (+ compact mobile audio/rules fallback) */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowRulesModal(true)}
+              aria-label="Como jogar"
+              className="md:hidden min-h-[38px] px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer"
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-label={muted ? 'Ligar som' : 'Desligar som'}
+              className="md:hidden min-h-[38px] px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer"
+            >
+              {muted ? (
+                <VolumeX className="w-4 h-4 text-slate-400" />
+              ) : (
+                <Volume2 className="w-4 h-4 text-slate-700" />
+              )}
+            </button>
+
             {appView === 'MAP' ? (
               <button
                 type="button"
@@ -1060,7 +1035,7 @@ export default function App() {
             ) : appView === 'CODE_PHASE' ? (
               <button
                 type="button"
-                onClick={() => setAppView('MAP')}
+                onClick={openMap}
                 className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Mapa da Trilha
@@ -1097,7 +1072,11 @@ export default function App() {
 
         {appView === 'CODE_PHASE' && (
           <CodeLabWorkspace
+            key={activeCodePhase.id}
             phase={activeCodePhase}
+            allPhases={CURRICULUM_PHASES.filter(
+              (p) => p.availability === 'AVAILABLE'
+            )}
             challengeProgress={journey.challengeProgress}
             phaseMetrics={
               journey.phaseMetrics[activeCodePhase.id] || {
@@ -1106,7 +1085,8 @@ export default function App() {
                 hintsUsed: 0,
               }
             }
-            onBackToMap={() => setAppView('MAP')}
+            onSelectPhase={openCodePhase}
+            onBackToMap={openMap}
             onOpenRobotArena={
               activeCodePhase.includesRobotArena
                 ? () => loadLevel(currentLevelId)
@@ -1231,28 +1211,6 @@ export default function App() {
                 >
                   <Award className="w-3.5 h-3.5 text-emerald-600" />
                   <span className="hidden sm:inline">Resumo</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowRulesModal(true)}
-                  aria-label="Como jogar"
-                  className="md:hidden min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer"
-                >
-                  <HelpCircle className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleToggleMute}
-                  aria-label={muted ? 'Ligar som' : 'Desligar som'}
-                  className="md:hidden min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer"
-                >
-                  {muted ? (
-                    <VolumeX className="w-4 h-4" />
-                  ) : (
-                    <Volume2 className="w-4 h-4" />
-                  )}
                 </button>
               </div>
             </div>

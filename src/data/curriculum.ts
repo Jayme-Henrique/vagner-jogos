@@ -121,8 +121,8 @@ let modoTurbo = true;`,
     ],
     hints: [
       'Variáveis declaradas com `let` podem receber um novo valor sem repetir a palavra `let`.',
-      'Você pode escrever `bateria = bateria + 60;` (ou `bateria += 60;`) na linha abaixo da declaração.',
-      'Altere a última linha para `let modoTurbo = true;` (ou reatribua `modoTurbo = true;` sem repetir `let`).',
+      'Escreva `bateria = bateria + 60;` (ou `bateria += 60;`) na linha abaixo da declaração para somar `60` ao valor `40`.',
+      'Altere a última linha de `false` para `true` (`let modoTurbo = true;`), evitando declarar `let modoTurbo` duas vezes.',
     ],
     checks: [
       {
@@ -188,9 +188,9 @@ let chipsRestantes = 5 - 2;`,
       { label: 'chipsRestantes = 5 - 2;', snippet: 'chipsRestantes = 5 - 2;' },
     ],
     hints: [
-      'Para unir textos (`string`) com um traço no meio, use o operador `+`: `setor + "-" + numero`.',
-      'Você também pode usar template string com crases: `${setor}-${numero}`.',
-      'Na última linha, troque `5` por `5 - 2` (ficando `let chipsRestantes = 5 - 2;`) para resultar em `3`.',
+      'Em vez de digitar `"Cryo-4"` direto, a verificação confere se você usou as variáveis `setor` e `numero` para montar `codigo`.',
+      'Para unir texto e número com um traço no meio, troque `setor` por `setor + "-" + numero` ou use o atalho "Template string" acima.',
+      'Na última linha, altere `5` para a expressão `5 - 2` (`let chipsRestantes = 5 - 2;`), resultando em `3`.',
     ],
     checks: [
       {
@@ -257,8 +257,8 @@ let pronto = restante <= 25;`,
     ],
     hints: [
       'Em vez de digitar `25` direto, faça a conta usando as variáveis: `capacidadeMax - cargaAtual`.',
-      'Uma comparação como `restante <= 25` produz automaticamente um valor `boolean` (`true` ou `false`).',
-      'Substitua os valores iniciais nas duas últimas linhas (ou reatribua sem repetir `let`): `restante = capacidadeMax - cargaAtual` e `pronto = restante <= 25`.',
+      'Uma comparação como `restante <= 25` gera automaticamente um valor booleano (`true` ou `false`).',
+      'Substitua as duas últimas linhas do código inicial por: `let restante = capacidadeMax - cargaAtual;` e `let pronto = restante <= 25;`.',
     ],
     checks: [
       {
@@ -560,7 +560,7 @@ if (obstaculo === true) {
     hints: [
       'Em Pensamento Computacional, um desvio condicional avalia uma condição booleana (`true` ou `false`) para escolher um caminho.',
       'No bloco `if (obstaculo === true)`, atribua `acao = "pular";`. No bloco `else`, atribua `acao = "avancar";`.',
-      'Não escreva `"pular"` direto fora do `if` — o sistema executará seu código duas vezes: com `obstaculo = true` e com `obstaculo = false`.',
+      'Escreva `"avancar"` sem cedilha (`c`) e não fixe o valor fora do `if` — o teste executa seu código duas vezes (`true` e `false`).',
     ],
     checks: [
       {
@@ -652,8 +652,8 @@ if (energia >= 70) {
     ],
     hints: [
       'A ordem das condições importa: primeiro testamos o limite maior (`>= 70`), depois o intermediário (`>= 30`) e por fim o `else`.',
-      'Dentro do `else if (energia >= 30)`, escreva `status = "atencao";`.',
-      'Dentro do `else` final, escreva `status = "critica";` (sem acento, exatamente como pedido).',
+      'Dentro do `else if (energia >= 30)`, escreva `status = "atencao";` (sem acento nem cedilha).',
+      'Dentro do `else` final, escreva `status = "critica";` (também sem acento, exatamente como pedido).',
     ],
     checks: [
       {
@@ -836,9 +836,9 @@ if (bateria < 20 || modoSeguro === true) {
       },
     ],
     hints: [
-      'O operador `||` significa "OU": basta que UMA das condições (`bateria < 20` ou `modoSeguro === true`) seja verdadeira para entrar no primeiro `if`.',
-      'Use `else if (laserFrente === true)` como segunda prioridade para decidir quando o robô precisa `"pular"`.',
-      'Se nenhuma das anteriores for verdadeira, o `else` final define `comando = "avancar";`.',
+      'O operador `||` significa "OU": basta que UMA das condições (`bateria < 20` ou `modoSeguro === true`) seja verdadeira para entrar no primeiro `if` e definir `comando = "recarregar";`.',
+      'Use `else if (laserFrente === true)` como segunda prioridade para definir `comando = "pular";`.',
+      'Se nenhuma das anteriores for verdadeira, o `else` final define `comando = "avancar";` (escrito sem cedilha).',
     ],
     checks: [
       {
@@ -1351,9 +1351,9 @@ for (let i = 0; i < chips.length; i++) {
       },
     ],
     hints: [
-      'A variável `i` varia de `0` até `chips.length - 1`, funcionando como o índice de cada elemento da lista.',
-      'A expressão `chips[i]` acessa o chip da posição atual durante cada volta do laço.',
-      'Escreva `energiaTotal += chips[i];` (ou `energiaTotal = energiaTotal + chips[i];`) dentro do `for`.',
+      'A variável `i` varia de `0` até `chips.length - 1`, funcionando como o índice de cada item sem depender de um tamanho fixo.',
+      'A expressão `chips[i]` acessa o valor do chip na posição atual durante cada volta do laço.',
+      'Mantenha `i < chips.length` no `for` (o teste usa listas de 3 e 4 itens) e escreva `energiaTotal += chips[i];` dentro das chaves.',
     ],
     checks: [
       {
@@ -1848,9 +1848,9 @@ const energiaInicial = robo.energia;`,
       },
     ],
     hints: [
-      'Dentro do `for`, teste `if (missoes[i].concluida === true)` para somar `1` em `concluidas`.',
+      'Cada elemento `missoes[i]` é um objeto: teste `if (missoes[i].concluida === true)` dentro do `for` e some `1` em `concluidas`.',
       'No ramo `else`, some `1` em `pendentes` (`pendentes += 1;`).',
-      'O objeto retornado ao final usa `missoes.length` para `total`, além dos dois contadores acumulados.',
+      'Mantenha o `return { total: missoes.length, concluidas: concluidas, pendentes: pendentes };` após o fechamento do `for` — assim até listas vazias (`[]`) retornam tudo zerado corretamente.',
     ],
     checks: [
       {
@@ -1908,6 +1908,384 @@ const energiaInicial = robo.energia;`,
             ret?.total === 2 &&
             ret?.concluidas === 0 &&
             ret?.pendentes === 2;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+];
+
+export const MATRIX_CHALLENGES: CodeChallengeConfig[] = [
+  {
+    id: 'mat-1-leitura-coordenada',
+    phaseId: 'phase-7',
+    order: 1,
+    title: 'Leitura em Matriz 2D',
+    concept: 'Índices [linha][coluna]',
+    prompt:
+      'Um tabuleiro é representado por uma matriz 2D `grade`. Acesse `grade[0][2]` para guardar em `const cantoSuperior`, `grade[2][2]` para guardar o portal `"P"` em `const destinoPortal` e `grade.length` em `const totalLinhas`.',
+    objectiveSummary:
+      'Leia `grade[0][2]`, `grade[2][2]` e `grade.length` a partir da matriz 2D.',
+    starterCode: `const grade = [
+  ["R", ".", "C"],
+  [".", "#", "."],
+  ["C", ".", "P"]
+];
+
+const cantoSuperior = "";
+const destinoPortal = "";
+const totalLinhas = 0;`,
+    solutionExample: `const grade = [
+  ["R", ".", "C"],
+  [".", "#", "."],
+  ["C", ".", "P"]
+];
+
+const cantoSuperior = grade[0][2];
+const destinoPortal = grade[2][2];
+const totalLinhas = grade.length;`,
+    quickHelpers: [
+      { label: 'grade[0][2]', snippet: 'grade[0][2]' },
+      { label: 'grade[2][2]', snippet: 'grade[2][2]' },
+      { label: 'grade.length', snippet: 'grade.length' },
+    ],
+    hints: [
+      'Em uma matriz 2D, o primeiro colchete escolhe a linha e o segundo escolhe a coluna: `grade[linha][coluna]`.',
+      'A linha `0` é `["R", ".", "C"]`. Logo, a coluna `2` dessa linha deve ser lida com `grade[0][2]` (evite digitar `"C"` direto).',
+      'Da mesma forma, leia o portal com `grade[2][2]` em `destinoPortal` e use `grade.length` para obter `3` em `totalLinhas`.',
+    ],
+    checks: [
+      {
+        id: 'canto-superior',
+        label: '`cantoSuperior` lido via `grade[0][2]` resultando em `"C"`',
+        verify: ({ variables, code }) => {
+          const v = variables.cantoSuperior;
+          const usesIdx = /grade\s*\[\s*0\s*\]\s*\[\s*2\s*\]/.test(code);
+          const passed = usesIdx && Boolean(v) && v.value === 'C';
+          return {
+            passed,
+            detail: !usesIdx
+              ? 'Use `grade[0][2]` em vez de texto fixo.'
+              : `Atual: ${v?.formattedValue}`,
+          };
+        },
+      },
+      {
+        id: 'destino-portal',
+        label: '`destinoPortal` lido via `grade[2][2]` resultando em `"P"`',
+        verify: ({ variables, code }) => {
+          const v = variables.destinoPortal;
+          const usesIdx = /grade\s*\[\s*2\s*\]\s*\[\s*2\s*\]/.test(code);
+          const passed = usesIdx && Boolean(v) && v.value === 'P';
+          return {
+            passed,
+            detail: !usesIdx
+              ? 'Use `grade[2][2]` em vez de texto fixo.'
+              : `Atual: ${v?.formattedValue}`,
+          };
+        },
+      },
+      {
+        id: 'total-linhas',
+        label: '`totalLinhas` obtido via `grade.length` (`3`)',
+        verify: ({ variables, code }) => {
+          const v = variables.totalLinhas;
+          const usesLen = /grade\.length/.test(code);
+          const passed = usesLen && Boolean(v) && v.value === 3;
+          return {
+            passed,
+            detail: !usesLen
+              ? 'Use `grade.length` para calcular o número de linhas.'
+              : `Atual: ${v?.formattedValue}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'mat-2-contar-chips',
+    phaseId: 'phase-7',
+    order: 2,
+    title: 'Varredura com Laços Aninhados',
+    concept: 'for dentro de for (Linhas e Colunas)',
+    prompt:
+      'Implemente `function contarChips(mapa) { ... }` recebendo uma matriz 2D onde `"C"` representa um chip. Use os dois laços `for` aninhados (`l` e `c`) para contar e retornar quantos `"C"` existem em `mapa`.',
+    objectiveSummary:
+      'Percorra linhas e colunas contando todas as ocorrências de `"C"`.',
+    starterCode: `function contarChips(mapa) {
+  let total = 0;
+  for (let l = 0; l < mapa.length; l++) {
+    for (let c = 0; c < mapa[l].length; c++) {
+      // Verifique se mapa[l][c] === "C" e some 1 em total:
+      
+    }
+  }
+  return total;
+}`,
+    solutionExample: `function contarChips(mapa) {
+  let total = 0;
+  for (let l = 0; l < mapa.length; l++) {
+    for (let c = 0; c < mapa[l].length; c++) {
+      if (mapa[l][c] === "C") {
+        total += 1;
+      }
+    }
+  }
+  return total;
+}`,
+    quickHelpers: [
+      {
+        label: 'if (mapa[l][c] === "C")',
+        snippet: 'if (mapa[l][c] === "C") {\n  total += 1;\n}',
+      },
+    ],
+    hints: [
+      'O laço externo (`l`) percorre cada linha, enquanto o laço interno (`c`) percorre cada coluna da linha atual `mapa[l]`.',
+      'Dentro do segundo `for`, teste: `if (mapa[l][c] === "C") { total += 1; }`.',
+      'Mantenha `return total;` fora dos dois laços `for`.',
+    ],
+    checks: [
+      {
+        id: 'nested-for',
+        label: 'Utilizou dois laços `for` aninhados para percorrer a matriz',
+        verify: ({ code }) => {
+          const forMatches = code.match(/\bfor\s*\(/g) || [];
+          const passed = forMatches.length >= 2;
+          return {
+            passed,
+            detail: passed
+              ? 'Laços aninhados detectados.'
+              : 'Use um `for` para linhas e outro `for` interno para colunas.',
+          };
+        },
+      },
+      {
+        id: 'contar-3-chips',
+        label: 'Para matriz 3×3 com 3 `"C"`, `contarChips` retorna `3`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('contarChips', [
+            ['R', '.', 'C'],
+            ['.', '#', 'C'],
+            ['C', '.', 'P'],
+          ]);
+          const passed = res.ok && res.returnValue === 3;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'contar-0-chips',
+        label: 'Para matriz sem chips, `contarChips` retorna `0`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('contarChips', [
+            ['R', '.'],
+            ['#', 'P'],
+          ]);
+          const passed = res.ok && res.returnValue === 0;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'mat-3-movimento-valido',
+    phaseId: 'phase-7',
+    order: 3,
+    title: 'Validação de Limites e Paredes',
+    concept: 'Fronteira Espacial em Grade 2D',
+    prompt:
+      'Implemente `function podeMover(mapa, linha, col) { ... }` retornando `true` apenas se `(linha, col)` estiver dentro dos limites da matriz E a célula `mapa[linha][col]` for diferente de parede (`!== "#"`).',
+    objectiveSummary:
+      'Valide limites de `linha`/`col` e garanta que `mapa[linha][col] !== "#"`.',
+    starterCode: `function podeMover(mapa, linha, col) {
+  // 1. Verifique se linha e col estão dentro dos limites de mapa
+  // 2. Verifique se mapa[linha][col] !== "#"
+  return false;
+}`,
+    solutionExample: `function podeMover(mapa, linha, col) {
+  if (linha < 0 || linha >= mapa.length) {
+    return false;
+  }
+  if (col < 0 || col >= mapa[linha].length) {
+    return false;
+  }
+  return mapa[linha][col] !== "#";
+}`,
+    quickHelpers: [
+      {
+        label: 'Validar linha',
+        snippet: 'if (linha < 0 || linha >= mapa.length) {\n  return false;\n}',
+      },
+      {
+        label: 'Validar col',
+        snippet: 'if (col < 0 || col >= mapa[linha].length) {\n  return false;\n}',
+      },
+      {
+        label: 'return mapa[linha][col] !== "#";',
+        snippet: 'return mapa[linha][col] !== "#";',
+      },
+    ],
+    hints: [
+      'Sempre valide os limites ANTES de ler `mapa[linha][col]`, evitando erro ao acessar índices negativos ou fora da matriz.',
+      'Retorne `false` se `linha < 0 || linha >= mapa.length` ou se `col < 0 || col >= mapa[linha].length`.',
+      'Depois de validar as fronteiras, substitua o `return false;` inicial por `return mapa[linha][col] !== "#";`.',
+    ],
+    checks: [
+      {
+        id: 'casa-livre',
+        label: 'Posição livre dentro da grade retorna `true`',
+        verify: ({ callFunction }) => {
+          const grid = [
+            ['.', '#', '.'],
+            ['.', '.', '.'],
+          ];
+          const res = callFunction('podeMover', grid, 1, 2);
+          const passed = res.ok && res.returnValue === true;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'parede-bloqueia',
+        label: 'Posição com parede `"#"` retorna `false`',
+        verify: ({ callFunction }) => {
+          const grid = [
+            ['.', '#', '.'],
+            ['.', '.', '.'],
+          ];
+          const res = callFunction('podeMover', grid, 0, 1);
+          const passed = res.ok && res.returnValue === false;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'fora-dos-limites',
+        label: 'Posições fora dos limites (`-1` ou além do tamanho) retornam `false`',
+        verify: ({ callFunction }) => {
+          const grid = [
+            ['.', '#'],
+            ['.', '.'],
+          ];
+          const r1 = callFunction('podeMover', grid, -1, 0);
+          const r2 = callFunction('podeMover', grid, 2, 0);
+          const r3 = callFunction('podeMover', grid, 0, 2);
+          const passed =
+            r1.ok &&
+            r1.returnValue === false &&
+            r2.ok &&
+            r2.returnValue === false &&
+            r3.ok &&
+            r3.returnValue === false;
+          return {
+            passed,
+            detail:
+              r1.error ||
+              r2.error ||
+              r3.error ||
+              `(-1,0)=${r1.formattedReturn} · (2,0)=${r2.formattedReturn} · (0,2)=${r3.formattedReturn}`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: 'mat-4-localizar-portal',
+    phaseId: 'phase-7',
+    order: 4,
+    title: 'Localizador Espacial de Portal',
+    concept: 'Busca de Coordenada { linha, coluna }',
+    prompt:
+      'Complete `function localizarPortal(mapa) { ... }` para varrer a matriz `mapa` até encontrar `"P"` e retornar `{ linha: l, coluna: c }`. Caso não exista portal na grade, retorne `null`.',
+    objectiveSummary:
+      'Encontre `"P"` na matriz e retorne `{ linha: l, coluna: c }` (ou `null`).',
+    starterCode: `function localizarPortal(mapa) {
+  for (let l = 0; l < mapa.length; l++) {
+    for (let c = 0; c < mapa[l].length; c++) {
+      // Se mapa[l][c] === "P", retorne { linha: l, coluna: c }:
+      
+    }
+  }
+  return null;
+}`,
+    solutionExample: `function localizarPortal(mapa) {
+  for (let l = 0; l < mapa.length; l++) {
+    for (let c = 0; c < mapa[l].length; c++) {
+      if (mapa[l][c] === "P") {
+        return { linha: l, coluna: c };
+      }
+    }
+  }
+  return null;
+}`,
+    quickHelpers: [
+      {
+        label: 'if (mapa[l][c] === "P")',
+        snippet: 'if (mapa[l][c] === "P") {\n  return { linha: l, coluna: c };\n}',
+      },
+    ],
+    hints: [
+      'Ao encontrar `mapa[l][c] === "P"`, use `return` dentro do `if` para encerrar a busca imediatamente com a posição achada.',
+      'O objeto retornado deve ter exatamente as chaves `linha` e `coluna`: `if (mapa[l][c] === "P") { return { linha: l, coluna: c }; }`.',
+      'Mantenha `return null;` fora dos dois laços `for`: ele só roda se a grade inteira for percorrida sem achar `"P"`.',
+    ],
+    checks: [
+      {
+        id: 'portal-2-1',
+        label: 'Localiza `"P"` em `{ linha: 2, coluna: 1 }`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('localizarPortal', [
+            ['R', '.', '.'],
+            ['.', '#', '.'],
+            ['.', 'P', '.'],
+          ]);
+          const ret = res.returnValue as Record<string, unknown> | null;
+          const passed =
+            res.ok && Boolean(ret) && ret?.linha === 2 && ret?.coluna === 1;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'portal-0-2',
+        label: 'Localiza `"P"` em `{ linha: 0, coluna: 2 }`',
+        verify: ({ callFunction }) => {
+          const res = callFunction('localizarPortal', [
+            ['.', '.', 'P'],
+            ['R', '.', '.'],
+          ]);
+          const ret = res.returnValue as Record<string, unknown> | null;
+          const passed =
+            res.ok && Boolean(ret) && ret?.linha === 0 && ret?.coluna === 2;
+          return {
+            passed,
+            detail: res.error || `Retorno: ${res.formattedReturn}`,
+          };
+        },
+      },
+      {
+        id: 'portal-ausente',
+        label: 'Retorna `null` quando não há portal no mapa',
+        verify: ({ callFunction }) => {
+          const res = callFunction('localizarPortal', [
+            ['R', '.'],
+            ['.', '#'],
+          ]);
+          const passed = res.ok && res.returnValue === null;
           return {
             passed,
             detail: res.error || `Retorno: ${res.formattedReturn}`,
@@ -2009,6 +2387,21 @@ export const CURRICULUM_PHASES: CurriculumPhase[] = [
       'Modele entidades reais agrupando atributos em objetos, atualize estados com segurança e combine vetores com registros estruturados para gerar relatórios.',
     availability: 'AVAILABLE',
     codeChallenges: OBJECT_CHALLENGES,
+    includesRobotArena: false,
+  },
+  {
+    id: 'phase-7',
+    phaseNumber: 7,
+    dayLabel: 'Fase 7',
+    kind: 'MATRICES',
+    pillar: 'Pensamento Espacial e Matrizes 2D',
+    title: 'Matrizes 2D, Coordenadas e Grades',
+    shortTitle: 'Matrizes e Grades',
+    concept: 'matriz[linha][coluna], laços aninhados e limites do tabuleiro',
+    description:
+      'Entenda como mapas e tabuleiros digitais funcionam por dentro usando matrizes bidimensionais, laços aninhados, validação de fronteiras e busca de coordenadas.',
+    availability: 'AVAILABLE',
+    codeChallenges: MATRIX_CHALLENGES,
     includesRobotArena: false,
   },
 ];

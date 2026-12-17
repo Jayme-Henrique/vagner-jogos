@@ -23,8 +23,10 @@ import { sound } from '../utils/sound';
 
 interface CodeLabWorkspaceProps {
   phase: CurriculumPhase;
+  allPhases: CurriculumPhase[];
   challengeProgress: Record<string, CodeChallengeProgress>;
   phaseMetrics: PhaseMetrics;
+  onSelectPhase: (phaseId: string) => void;
   onBackToMap: () => void;
   onOpenRobotArena?: () => void;
   onRecordAttempt: (
@@ -68,8 +70,10 @@ function renderInlineCode(
 
 export const CodeLabWorkspace: React.FC<CodeLabWorkspaceProps> = ({
   phase,
+  allPhases,
   challengeProgress,
   phaseMetrics,
+  onSelectPhase,
   onBackToMap,
   onOpenRobotArena,
   onRecordAttempt,
@@ -268,6 +272,44 @@ export const CodeLabWorkspace: React.FC<CodeLabWorkspaceProps> = ({
             <span>Resumo da Fase</span>
           </button>
         </div>
+      </div>
+
+      {/* Quick Phase Switcher Strip */}
+      <div
+        role="navigation"
+        aria-label="Alternar entre fases"
+        className="flex items-center gap-1.5 overflow-x-auto pb-1"
+      >
+        {allPhases.map((p) => {
+          const active = p.id === phase.id;
+          const doneCount = p.codeChallenges.filter(
+            (c) => challengeProgress[c.id]?.completed
+          ).length;
+          const allDone = doneCount === p.codeChallenges.length;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => onSelectPhase(p.id)}
+              className={`min-h-[36px] px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
+                active
+                  ? 'bg-slate-900 border-slate-900 text-white'
+                  : allDone
+                    ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900 hover:bg-emerald-100/70'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <span>
+                {p.phaseNumber} · {p.shortTitle}
+              </span>
+              {allDone && (
+                <CheckCircle2
+                  className={`w-3.5 h-3.5 ${active ? 'text-emerald-400' : 'text-emerald-600'}`}
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* Challenge Selector Strip */}

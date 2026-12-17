@@ -24,6 +24,46 @@ function formatRuntimeValue(val: unknown): string {
   }
 }
 
+function stripCommentsAndStrings(code: string): string {
+  let out = '';
+  let i = 0;
+  while (i < code.length) {
+    const ch = code[i];
+    const next = code[i + 1];
+    if (ch === '/' && next === '/') {
+      while (i < code.length && code[i] !== '\n') i++;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < code.length && !(code[i] === '*' && code[i + 1] === '/')) i++;
+      i += 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      const quote = ch;
+      out += ' ';
+      i++;
+      while (i < code.length) {
+        if (code[i] === '\\') {
+          i += 2;
+          continue;
+        }
+        if (code[i] === quote) {
+          i++;
+          break;
+        }
+        if (code[i] === '\n') out += '\n';
+        i++;
+      }
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
 /**
  * Extracts top-level variable names (`let`, `const`, `var`) and `function` declarations
  * from student code so we can snapshot them accurately after execution.
@@ -31,9 +71,7 @@ function formatRuntimeValue(val: unknown): string {
 function extractDeclaredBindings(
   code: string
 ): Array<{ name: string; declaration: 'let' | 'const' | 'var' }> {
-  const cleaned = code
-    .replace(/\/\/.*$/gm, '')
-    .replace(/\/\*[\s\S]*?\*\//g, '');
+  const cleaned = stripCommentsAndStrings(code);
 
   const bindings = new Map<string, 'let' | 'const' | 'var'>();
   const declRegex =
@@ -47,6 +85,8 @@ function extractDeclaredBindings(
       name !== 'i' &&
       name !== 'j' &&
       name !== 'k' &&
+      name !== 'l' &&
+      name !== 'c' &&
       !name.startsWith('__')
     ) {
       bindings.set(name, declaration);
@@ -74,14 +114,130 @@ function extractDeclaredBindings(
 }
 
 /**
- * Injects an infinite-loop safety guard into `for` and `while` loops so user typos
- * never freeze the browser tab.
+ * Injects an infinite-loop safety guard into `for`, `while`, and `do` loops,
+ * properly balancing nested parentheses in loop conditions (e.g. Math.min(...)).
  */
 function instrumentLoopGuards(code: string): string {
-  return code.replace(
-    /\b(for|while)\s*\(([^)]*)\)\s*\{/g,
-    '$1 ($2) { if (++__loopCount > 500) { throw new Error("Loop infinito detectado (mais de 500 repetições). Verifique a condição de parada."); }'
-  );
+  const guardStmt =
+    ' if (++__loopCount > 500) { throw new Error("Loop infinito detectado (mais de 500 repetições). Verifique a condição de parada."); }';
+  let out = '';
+  let i = 0;
+  const n = code.length;
+
+  const isIdentChar = (c: string) => /[a-zA-Z0-9_$]/.test(c);
+
+  while (i < n) {
+    const ch = code[i];
+
+    // Skip string literals & comments verbatim
+    if (ch === '"' || ch === "'" || ch === '`') {
+      const quote = ch;
+      out += ch;
+      i++;
+      while (i < n) {
+        out += code[i];
+        if (code[i] === '\\' && i + 1 < n) {
+          out += code[i + 1];
+          i += 2;
+          continue;
+        }
+        if (code[i] === quote) {
+          i++;
+          break;
+        }
+        i++;
+      }
+      continue;
+    }
+    if (ch === '/' && code[i + 1] === '/') {
+      while (i < n && code[i] !== '\n') {
+        out += code[i++];
+      }
+      continue;
+    }
+    if (ch === '/' && code[i + 1] === '*') {
+      out += '/*';
+      i += 2;
+      while (i < n && !(code[i] === '*' && code[i + 1] === '/')) {
+        out += code[i++];
+      }
+      if (i < n) {
+        out += '*/';
+        i += 2;
+      }
+      continue;
+    }
+
+    const prevOk = i === 0 || !isIdentChar(code[i - 1]);
+    if (
+      prevOk &&
+      (code.startsWith('for', i) || code.startsWith('while', i))
+    ) {
+      const kw = code.startsWith('for', i) ? 'for' : 'while';
+      const afterKw = i + kw.length;
+      if (afterKw < n && !isIdentChar(code[afterKw])) {
+        let j = afterKw;
+        while (j < n && /\s/.test(code[j])) j++;
+        if (code[j] === '(') {
+          let depth = 0;
+          let k = j;
+          while (k < n) {
+            const c = code[k];
+            if (c === '"' || c === "'" || c === '`') {
+              const q = c;
+              k++;
+              while (k < n) {
+                if (code[k] === '\\') {
+                  k += 2;
+                  continue;
+                }
+                if (code[k] === q) {
+                  k++;
+                  break;
+                }
+                k++;
+              }
+              continue;
+            }
+            if (c === '(') depth++;
+            else if (c === ')') {
+              depth--;
+              if (depth === 0) {
+                k++;
+                break;
+              }
+            }
+            k++;
+          }
+          if (depth === 0) {
+            let m = k;
+            while (m < n && /\s/.test(code[m])) m++;
+            if (code[m] === '{') {
+              out += code.slice(i, m + 1) + guardStmt;
+              i = m + 1;
+              continue;
+            }
+          }
+        }
+      }
+    } else if (prevOk && code.startsWith('do', i)) {
+      const afterKw = i + 2;
+      if (afterKw < n && !isIdentChar(code[afterKw])) {
+        let j = afterKw;
+        while (j < n && /\s/.test(code[j])) j++;
+        if (code[j] === '{') {
+          out += code.slice(i, j + 1) + guardStmt;
+          i = j + 1;
+          continue;
+        }
+      }
+    }
+
+    out += ch;
+    i++;
+  }
+
+  return out;
 }
 
 function applyInputOverrides(
@@ -91,12 +247,47 @@ function applyInputOverrides(
   let modified = rawCode;
   for (const [name, value] of Object.entries(overrides)) {
     const serialized = JSON.stringify(value);
-    const declPattern = new RegExp(
-      `(^|[;\\n])\\s*(?:let|const|var)\\s+${name}\\s*=\\s*[^;\\n]+;?`,
+    const declRegex = new RegExp(
+      `(^|[;\\n])(\\s*)(?:let|const|var)\\s+${name}\\s*=\\s*`,
       'm'
     );
-    if (declPattern.test(modified)) {
-      modified = modified.replace(declPattern, `$1let ${name} = ${serialized};`);
+    const match = declRegex.exec(modified);
+    if (match) {
+      const startReplace = match.index + match[1].length + match[2].length;
+      let idx = match.index + match[0].length;
+      let depth = 0;
+      while (idx < modified.length) {
+        const c = modified[idx];
+        if (c === '"' || c === "'" || c === '`') {
+          const q = c;
+          idx++;
+          while (idx < modified.length) {
+            if (modified[idx] === '\\') {
+              idx += 2;
+              continue;
+            }
+            if (modified[idx] === q) {
+              idx++;
+              break;
+            }
+            idx++;
+          }
+          continue;
+        }
+        if (c === '[' || c === '{' || c === '(') {
+          depth++;
+        } else if (c === ']' || c === '}' || c === ')') {
+          depth = Math.max(0, depth - 1);
+        } else if (depth === 0 && (c === ';' || c === '\n')) {
+          if (c === ';') idx++;
+          break;
+        }
+        idx++;
+      }
+      modified =
+        modified.slice(0, startReplace) +
+        `let ${name} = ${serialized};` +
+        modified.slice(idx);
     } else {
       modified = `let ${name} = ${serialized};\n${modified}`;
     }
@@ -286,12 +477,12 @@ export function evaluateCodeChallenge(
     };
   }
 
-  if (FORBIDDEN_PATTERN.test(code)) {
+  if (FORBIDDEN_PATTERN.test(stripCommentsAndStrings(code))) {
     return {
       ok: false,
       passedAll: false,
       error:
-        'Instrução não permitida no laboratório. Use apenas variáveis, funções, condicionais if/else, console.log e laços for/while.',
+        'Instrução não permitida no laboratório. Use apenas variáveis, objetos, vetores, funções, condicionais if/else, console.log e laços for/while.',
       variables: [],
       logs: [],
       iterationsExecuted: 0,

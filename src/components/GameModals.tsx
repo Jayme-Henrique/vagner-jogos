@@ -162,13 +162,14 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ onClose }) => {
               Objetivo da Jornada
             </h3>
             <p className="mt-1">
-              Avance pelas <strong className="text-slate-900">6 fases de Pensamento Computacional</strong>:{' '}
+              Avance pelas <strong className="text-slate-900">7 fases de Pensamento Computacional</strong>:{' '}
               <strong className="text-slate-900">Abstração e Variáveis</strong> (Fase 1),{' '}
               <strong className="text-slate-900">Padrões, Laços for/while e Arena do Robô</strong> (Fase 2),{' '}
               <strong className="text-slate-900">Decomposição e Decisões if/else</strong> (Fase 3),{' '}
               <strong className="text-slate-900">Modularização e Funções</strong> (Fase 4),{' '}
-              <strong className="text-slate-900">Vetores e Filtragem (Arrays)</strong> (Fase 5) e{' '}
-              <strong className="text-slate-900">Modelagem com Objetos e Registros</strong> (Fase 6).
+              <strong className="text-slate-900">Vetores e Filtragem (Arrays)</strong> (Fase 5),{' '}
+              <strong className="text-slate-900">Modelagem com Objetos e Registros</strong> (Fase 6) e{' '}
+              <strong className="text-slate-900">Matrizes 2D e Coordenadas</strong> (Fase 7).
             </p>
           </div>
 
@@ -310,7 +311,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
       aria-modal="true"
       aria-labelledby="victory-modal-title"
     >
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl text-center">
+      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-xl text-center">
         <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
           {hasNextLevel ? (
             <Flag className="w-6 h-6" />
@@ -448,7 +449,7 @@ export const OutOfAttemptsModal: React.FC<OutOfAttemptsModalProps> = ({
       aria-modal="true"
       aria-labelledby="attempts-modal-title"
     >
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl text-center">
+      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-xl text-center">
         <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
           <ShieldAlert className="w-6 h-6" />
         </div>

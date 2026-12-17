@@ -6,7 +6,8 @@ export type PhaseKind =
   | 'CONDITIONALS'
   | 'FUNCTIONS'
   | 'ARRAYS'
-  | 'OBJECTS';
+  | 'OBJECTS'
+  | 'MATRICES';
 
 export type PhaseAvailability = 'AVAILABLE' | 'UPCOMING';
 
